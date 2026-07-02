@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פנוי או תפוס · מי משחק עכשיו</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%230a0e14%27/%3E%3Crect%20x%3D%271.5%27%20y%3D%271.5%27%20width%3D%2797%27%20height%3D%2797%27%20rx%3D%2720.5%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%271.2%27%20opacity%3D%270.5%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2729%27%20fill%3D%27%231f9c74%27/%3E%3Cpath%20d%3D%27M50%2021%20A29%2029%200%200%201%2050%2079%20Z%27%20fill%3D%27%23a8394a%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2729%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%272.2%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%230a0e14%27/%3E%3Crect%20x%3D%271.5%27%20y%3D%271.5%27%20width%3D%2797%27%20height%3D%2797%27%20rx%3D%2720.5%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%271.2%27%20opacity%3D%270.5%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2729%27%20fill%3D%27%231f9c74%27/%3E%3Cpath%20d%3D%27M50%2021%20A29%2029%200%200%201%2050%2079%20Z%27%20fill%3D%27%23a8394a%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2729%27%20fill%3D%27none%27%20stroke%3D%27%23c6a15b%27%20stroke-width%3D%272.2%27/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D7%A4%D7%A0%D7%95%D7%99%20%D7%90%D7%95%20%D7%AA%D7%A4%D7%95%D7%A1%22%2C%22short_name%22%3A%22%D7%A4%D7%A0%D7%95%D7%99%2F%D7%AA%D7%A4%D7%95%D7%A1%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0e14%22%2C%22theme_color%22%3A%22%230a0e14%22%7D">
+<meta name="theme-color" content="#0a0e14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Bebas+Neue&family=Secular+One&family=Rubik:wght@500;600;700;800&family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e14;
+  --panel:#121820;
+  --panel2:#161e28;
+  --border:#232c39;
+  --border-soft:#1a222c;
+  --text:#eef2f7;
+  --muted:#8b94a3;
+  --muted2:#5b6472;
+  --green:#1f9c74;
+  --green-dim:#0f2b22;
+  --red:#a8394a;
+  --red-dim:#2a1015;
+  --amber:#ffb238;
+  --amber-dim:#3a2c10;
+  --blue:#4f8cff;
+  --blue-dim:#132038;
+  --gold:#c6a15b;
+  --gold-dim:rgba(198,161,91,.12);
+  --gold-soft:rgba(198,161,91,.35);
+}
+body.light{
+  --bg:#f5f7fa;
+  --panel:#ffffff;
+  --panel2:#f0f3f7;
+  --border:#dde3ec;
+  --border-soft:#e6ebf2;
+  --text:#151b26;
+  --muted:#5c6675;
+  --muted2:#8b94a3;
+  --green:#0f7a5a;
+  --green-dim:#e2f2ec;
+  --red:#8c2f3c;
+  --red-dim:#f7e6e9;
+  --amber:#b3730a;
+  --amber-dim:#fbedd6;
+  --blue:#2f6fe0;
+  --blue-dim:#e5edfd;
+  --gold:#a3813f;
+  --gold-dim:rgba(163,129,63,.1);
+  --gold-soft:rgba(163,129,63,.4);
+}
+body, .card, .status-pill, .badge, .btn, .icon-btn, .about-banner{transition:background-color .35s ease, border-color .35s ease, color .35s ease;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  background:
+    radial-gradient(1000px 500px at 20% -10%, #101826 0%, transparent 60%),
+    radial-gradient(800px 400px at 100% 0%, #0f1a15 0%, transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Heebo',ui-sans-serif,system-ui,sans-serif;
+  min-height:100%;
+  padding-bottom:60px;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{position:relative;z-index:2;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px;}
+
+/* gold hairline divider */
+.hairline-gold{height:1px;background:linear-gradient(90deg, transparent, var(--gold-soft) 20%, var(--gold-soft) 80%, transparent);margin:16px 0;}
+
+/* partner finder */
+.chip.partner-chip{
+  border-color:var(--gold-soft);color:var(--gold);position:relative;
+}
+.chip.partner-chip .fab-badge-inline{
+  background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:999px;
+  min-width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 4px;margin-right:5px;
+}
+.partner-card{background:#0d1319;border:1px solid var(--border-soft);border-radius:12px;padding:12px 13px;margin-bottom:10px;}
+.partner-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.partner-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);background:var(--panel2);padding:3px 8px;border-radius:7px;margin-left:4px;margin-bottom:4px;}
+.partner-reply{font-size:12px;color:var(--muted);background:var(--panel2);border-radius:8px;padding:6px 9px;margin-top:5px;}
+.partner-reply b{color:var(--text);}
+
+
+/* header */
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;}
+.title{font-family:'Frank Ruhl Libre',serif;font-weight:600;font-size:36px;letter-spacing:0.01em;text-align:center;width:100%;}
+.title .free-word{color:var(--green);}
+.title .or-word{color:var(--gold);font-size:0.55em;margin:0 2px;font-family:'Frank Ruhl Libre',serif;font-weight:500;font-style:italic;}
+.title .occ-word{color:var(--red);}
+.subtitle{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.5;max-width:400px;text-align:center;}
+.about-banner{
+  background:linear-gradient(135deg, rgba(19,32,56,.7) 0%, rgba(13,26,21,.7) 100%);
+  backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid #1f3350;border-radius:18px;padding:16px 18px;margin-bottom:18px;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 16px 34px -22px rgba(0,0,0,.6);
+}
+.about-banner .q{font-family:'Rubik',sans-serif;font-weight:700;font-size:14.5px;color:var(--text);margin-bottom:6px;line-height:1.5;}
+.about-banner p{font-size:13px;color:var(--muted);line-height:1.6;margin:0;}
+.about-banner .tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--blue);background:rgba(79,140,255,.12);padding:3px 9px;border-radius:999px;margin-bottom:8px;}
+.header-actions{display:flex;gap:8px;align-items:center;}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--border);
+  background:var(--panel);color:var(--muted);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;transition:.15s;
+}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue);}
+.icon-btn.on{border-color:var(--green);color:var(--green);background:var(--green-dim);}
+.btn{
+  font-family:'Heebo',sans-serif;font-weight:600;font-size:14px;
+  border-radius:12px;border:1px solid transparent;padding:10px 16px;cursor:pointer;
+  transition:filter .15s ease, border-color .15s ease, transform .12s cubic-bezier(.22,1,.36,1);
+}
+.btn:active{transform:scale(.96);}
+.icon-btn:active, .icon-mini:active, .chip:active{transform:scale(.92);}
+.btn-primary{background:var(--green);color:#062018;}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-primary:disabled{opacity:.5;cursor:default;}
+.btn-ghost{background:var(--panel);color:var(--text);border-color:var(--border);}
+.btn-ghost:hover{border-color:var(--muted2);}
+.btn-danger{background:var(--red-dim);color:var(--red);border-color:#4a1a28;}
+.btn-danger:hover{filter:brightness(1.15);}
+.btn-amber{background:var(--amber-dim);color:var(--amber);border-color:#4a3512;}
+.btn-sm{padding:6px 10px;font-size:12.5px;border-radius:9px;}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+.chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{
+  padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--panel);
+  color:var(--muted);font-size:13px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.chip.active{background:var(--blue-dim);border-color:var(--blue);color:var(--blue);}
+select,input[type="text"]{
+  background:var(--panel);border:1px solid var(--border);color:var(--text);
+  border-radius:10px;padding:8px 12px;font-family:'Heebo',sans-serif;font-size:13px;outline:none;
+}
+select:focus,input[type="text"]:focus{border-color:var(--blue);}
+.search-wrap{flex:1;min-width:140px;}
+.search-wrap input{width:100%;}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr;}}
+
+.card{
+  background:linear-gradient(165deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.015) 40%, rgba(255,255,255,0) 100%), linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+  backdrop-filter:blur(10px) saturate(140%);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+  border:1px solid var(--border);border-radius:18px;padding:16px;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 14px 30px -18px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.25);
+  transition:border-color .4s cubic-bezier(.22,1,.36,1), box-shadow .4s cubic-bezier(.22,1,.36,1), background .4s ease, transform .3s cubic-bezier(.22,1,.36,1);
+}
+.card.occupied{border-color:#3a2030;}
+.card.free{border-color:#183a2e;}
+.card.favorited-glow{border-color:var(--gold);box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 0 0 1px var(--gold-soft), 0 14px 30px -18px rgba(0,0,0,.55);}
+.card.just-changed{animation:cardFlash 1s ease;}
+@keyframes cardFlash{
+  0%{box-shadow:0 0 0 2px rgba(255,255,255,0);background-color:rgba(255,255,255,.06);}
+  30%{box-shadow:0 0 0 2px rgba(255,255,255,.15);}
+  100%{box-shadow:0 0 0 2px rgba(255,255,255,0);background-color:transparent;}
+}
+.eyebrow{
+  font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);
+  margin-bottom:5px;opacity:.85;
+}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px;padding-left:64px;}
+.court-name{font-family:'Rubik',sans-serif;font-weight:700;font-size:16.5px;}
+.court-meta{color:var(--muted);font-size:12.5px;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;font-size:11px;font-weight:600;
+  border:1px solid var(--border-soft);color:var(--muted);background:#0d1319;
+}
+.badge.warn{color:var(--amber);border-color:#4a3512;background:var(--amber-dim);cursor:pointer;}
+.badge.ok{color:var(--muted);cursor:pointer;}
+.status-pill{
+  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;flex-shrink:0;
+}
+.status-pill.free{background:var(--green-dim);color:var(--green);}
+.status-pill.occupied{background:var(--red-dim);color:var(--red);}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+.dot.pulse{animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+.session-box{
+  background:#0d1319;border:1px solid var(--border-soft);border-radius:12px;padding:11px 12px;margin-top:10px;
+}
+.session-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);padding:3px 0;}
+.session-row b{color:var(--text);font-weight:600;}
+.timer{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:var(--text);letter-spacing:.03em;}
+.timer-label{font-size:11px;color:var(--muted2);margin-bottom:2px;}
+
+.need-note{
+  margin-top:8px;background:var(--amber-dim);border:1px solid #4a3512;color:var(--amber);
+  border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+
+.waiting-row{
+  margin-top:10px;display:flex;justify-content:space-between;align-items:center;
+  background:#0d1319;border:1px solid var(--border-soft);border-radius:10px;padding:7px 10px;font-size:12.5px;color:var(--muted);
+}
+.notes-block{margin-top:8px;}
+.note-line{font-size:12px;color:var(--muted);padding:5px 9px;background:#0d1319;border:1px solid var(--border-soft);border-radius:8px;margin-bottom:5px;}
+.note-input-row{display:flex;gap:6px;margin-top:5px;}
+.note-input{flex:1;font-size:12px;padding:7px 10px;}
+.stepper{display:flex;align-items:center;gap:8px;}
+.stepper button{
+  width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--text);
+  cursor:pointer;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.stepper button:hover{border-color:var(--blue);}
+.stepper span{min-width:16px;text-align:center;font-weight:700;}
+
+.actions-row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;}
+.owner-tag{font-size:10.5px;color:var(--blue);background:var(--blue-dim);padding:2px 7px;border-radius:6px;font-weight:700;}
+
+.card-icons{position:absolute;top:10px;left:10px;display:flex;gap:6px;}
+.icon-mini{
+  width:26px;height:26px;border-radius:8px;border:1px solid var(--border);
+  background:var(--panel);color:var(--muted2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;
+  transition:.15s;
+}
+.icon-mini:hover{border-color:var(--blue);color:var(--blue);}
+.icon-mini.fav-on{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
+.icon-mini.delete-mini:hover{border-color:var(--red);color:var(--red);}
+
+.empty{text-align:center;padding:60px 20px;color:var(--muted);}
+.empty-title{font-family:'Rubik',sans-serif;font-weight:700;font-size:17px;color:var(--text);margin-bottom:6px;}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(4,6,10,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;}
+.overlay.open{display:flex;}
+.modal{
+  background:linear-gradient(165deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 50%), var(--panel);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid var(--border);border-radius:20px;padding:20px;width:100%;max-width:420px;
+  max-height:88vh;overflow-y:auto;
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 24px 60px -20px rgba(0,0,0,.6);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.modal-title{font-family:'Rubik',sans-serif;font-weight:700;font-size:17px;}
+.modal-close{cursor:pointer;color:var(--muted);font-size:18px;background:none;border:none;}
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:600;}
+.field select,.field input[type="text"],.field input[type="number"]{width:100%;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-soft);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-label{font-size:13.5px;}
+.switch{position:relative;width:42px;height:24px;border-radius:999px;background:var(--border);cursor:pointer;transition:.15s;flex-shrink:0;}
+.switch.on{background:var(--green);}
+.switch::after{content:'';position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;}
+.switch.on::after{right:21px;}
+.modal-foot{display:flex;gap:8px;margin-top:16px;}
+.modal-foot .btn{flex:1;}
+.hint{font-size:11.5px;color:var(--muted2);margin-top:4px;line-height:1.5;}
+
+.sport-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.sport-opt{padding:9px 6px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);text-align:center;font-size:12.5px;cursor:pointer;}
+.sport-opt.active{border-color:var(--blue);background:var(--blue-dim);color:var(--blue);}
+
+.toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--border);
+  color:var(--text);padding:10px 18px;border-radius:12px;font-size:13.5px;z-index:80;opacity:0;pointer-events:none;transition:.2s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px);}
+.splash{
+  position:fixed;inset:0;z-index:200;
+  background:
+    radial-gradient(900px 500px at 50% 20%, #101c26 0%, transparent 60%),
+    radial-gradient(700px 400px at 50% 85%, #0e1a15 0%, transparent 55%),
+    var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .5s ease, visibility .5s ease;
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.splash-icon-wrap{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;}
+.splash-ring{
+  position:absolute;inset:0;border-radius:26px;border:1.5px solid rgba(34,224,143,.25);
+  animation:ringPulse 2.2s ease-out infinite;
+}
+.splash-ring.r2{animation-delay:.7s;border-color:rgba(255,84,112,.2);}
+@keyframes ringPulse{
+  0%{transform:scale(.85);opacity:.9;}
+  100%{transform:scale(1.35);opacity:0;}
+}
+.splash-icon{
+  width:80px;height:80px;border-radius:22px;position:relative;overflow:hidden;z-index:1;
+  background:#0a0e14;border:1px solid var(--border);
+  box-shadow:0 0 50px rgba(34,224,143,.18), 0 0 50px rgba(255,84,112,.12), 0 8px 24px rgba(0,0,0,.5);
+  animation:splashPop .6s cubic-bezier(.2,1.4,.4,1);
+}
+.splash-icon::before, .splash-icon::after{
+  content:'';position:absolute;top:50%;left:50%;width:54px;height:54px;border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+.splash-icon::before{ background:var(--green); clip-path:polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
+.splash-icon::after{ background:var(--red); clip-path:polygon(0 0, 50% 0, 50% 100%, 0 100%); }
+@keyframes splashPop{0%{transform:scale(.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.splash-title{font-family:'Frank Ruhl Libre',serif;font-weight:600;font-size:26px;letter-spacing:0.01em;margin-top:10px;animation:splashFade .5s ease .15s both;}
+.splash-sub{color:var(--muted2);font-size:12.5px;animation:splashFade .5s ease .3s both;}
+@keyframes splashFade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.splash-bar{
+  width:120px;height:3px;border-radius:999px;background:var(--border-soft);overflow:hidden;
+  margin-top:10px;animation:splashFade .5s ease .35s both;
+}
+.splash-bar-fill{
+  height:100%;width:40%;border-radius:999px;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  animation:barLoad 1.1s ease-in-out infinite;
+}
+@keyframes barLoad{
+  0%{transform:translateX(-110%);}
+  100%{transform:translateX(280%);}
+}
+.onboard{
+  position:fixed;inset:0;z-index:250;background:rgba(4,6,10,.85);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.onboard.open{display:flex;}
+.onboard-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:26px 22px;
+  width:100%;max-width:360px;text-align:center;
+}
+.onboard-emoji{font-size:44px;margin-bottom:14px;}
+.onboard-title{font-family:'Rubik',sans-serif;font-weight:800;font-size:19px;margin-bottom:8px;}
+.onboard-text{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+.onboard-dots{display:flex;justify-content:center;gap:6px;margin-bottom:18px;}
+.onboard-dots span{width:6px;height:6px;border-radius:50%;background:var(--border);transition:.2s;}
+.onboard-dots span.active{background:var(--green);width:16px;border-radius:4px;}
+.onboard-actions{display:flex;gap:8px;}
+.onboard-actions .btn{flex:1;}
+
+/* guided tour */
+.tour-dim{position:fixed;inset:0;z-index:180;background:rgba(4,6,10,.72);display:none;}
+.tour-dim.open{display:block;}
+.tour-spot{
+  position:fixed;z-index:181;border-radius:14px;pointer-events:none;
+  box-shadow:0 0 0 4px var(--gold), 0 0 0 9999px rgba(4,6,10,.72);
+  transition:top .3s ease, left .3s ease, width .3s ease, height .3s ease;
+}
+.tour-card{
+  position:fixed;z-index:182;background:var(--panel);border:1px solid var(--gold-soft);border-radius:16px;
+  padding:14px 16px;max-width:280px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);
+  transition:top .3s ease, left .3s ease;
+}
+.tour-card .tour-step-label{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--gold);margin-bottom:5px;}
+.tour-card .tour-text{font-size:13px;color:var(--text);line-height:1.5;margin-bottom:12px;}
+.tour-card-actions{display:flex;gap:8px;}
+.tour-card-actions button{flex:1;font-size:12.5px;padding:8px 10px;}
+</style>
+
+</head>
+<body>
+<div class="splash" id="splashScreen">
+  <div class="splash-icon-wrap">
+    <div class="splash-ring"></div>
+    <div class="splash-ring r2"></div>
+    <div class="splash-icon"></div>
+  </div>
+  <div class="splash-title"><span class="free-word">פנוי</span> <span class="or-word">או</span> <span class="occ-word">תפוס</span></div>
+  <div class="splash-sub">מי משחק עכשיו, מי פנוי, ומי מחכה בחוץ</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- Onboarding tutorial -->
+<div class="onboard" id="onboardOverlay">
+  <div class="onboard-card">
+    <div class="onboard-emoji" id="onboardEmoji">🏟️</div>
+    <div class="onboard-title" id="onboardTitle"></div>
+    <div class="onboard-text" id="onboardText"></div>
+    <div class="onboard-dots" id="onboardDots"></div>
+    <div class="onboard-actions">
+      <button class="btn btn-ghost" id="onboardSkip">דלג</button>
+      <button class="btn btn-primary" id="onboardNext">הבא</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login gate -->
+<div class="onboard" id="loginOverlay">
+  <div class="onboard-card" style="text-align:right;">
+    <div class="onboard-emoji" style="text-align:center;">👋</div>
+    <div class="onboard-title" style="text-align:center;">ברוכים הבאים</div>
+    <div class="onboard-text" style="text-align:center;">איך קוראים לך? זה מה שיוצג לאחרים כשתשחקו.</div>
+    <div class="field">
+      <label>שם משתמש</label>
+      <input type="text" id="loginName" placeholder="השם שלך" maxlength="30">
+    </div>
+    <div class="hint" id="loginError" style="color:var(--red);display:none;"></div>
+    <div class="onboard-actions">
+      <button class="btn btn-primary" id="loginSubmit" style="width:100%;">כניסה</button>
+    </div>
+    <div style="text-align:center;margin-top:12px;">
+      <button id="privacyLinkLogin" style="background:none;border:none;color:var(--gold);font-size:11.5px;text-decoration:underline;cursor:pointer;">מדיניות פרטיות</button>
+    </div>
+  </div>
+</div>
+
+<!-- Blocked screen -->
+<div class="onboard" id="blockedOverlay">
+  <div class="onboard-card">
+    <div class="onboard-emoji">🚫</div>
+    <div class="onboard-title" style="color:var(--red);">הגישה נחסמה</div>
+    <div class="onboard-text">המשתמש הזה הוסר מהאפליקציה עקב הפרת כללי ההגינות (צ'ק-אין כוזב). אם לדעתך יש כאן טעות, פנה למנהל הקבוצה.</div>
+  </div>
+</div>
+
+<!-- Guided tour -->
+<div class="tour-dim" id="tourDim"></div>
+<div class="tour-spot" id="tourSpot" style="display:none;"></div>
+<div class="tour-card" id="tourCard" style="display:none;">
+  <div class="tour-step-label" id="tourStepLabel"></div>
+  <div class="tour-text" id="tourText"></div>
+  <div class="tour-card-actions">
+    <button class="btn btn-ghost" id="tourSkipBtn">דלג</button>
+    <button class="btn btn-primary" id="tourNextBtn">הבא</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="header-actions" style="justify-content:flex-end;margin-bottom:10px;">
+    <button class="icon-btn" id="tourBtn" title="הכר את האפליקציה"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.9.3-1.2.9-1.2 1.6"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg></button>
+    <button class="icon-btn" id="statsBtn" title="הסטטיסטיקה שלי"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></button>
+    <button class="icon-btn" id="themeBtn" title="מצב בהיר/כהה"></button>
+    <button class="icon-btn" id="issuesBtn" title="דוח תקלות" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.65 2.65a1.5 1.5 0 0 1-2.12-2.12L14.7 6.3Z"/></svg></button>
+    <button class="icon-btn" id="usersBtn" title="ניהול משתמשים" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M16 8a3 3 0 1 1 0-6M15 20c0-2.5-1-4.2-3-5"/></svg></button>
+    <button class="icon-btn" id="adminBtn" title="מצב מנהל"></button>
+    <button class="btn btn-primary btn-sm" id="addCourtBtn" style="display:none;">+ מגרש</button>
+  </div>
+  <div style="text-align:center;margin-bottom:18px;">
+    <div class="title"><span class="free-word">פנוי</span> <span class="or-word">או</span> <span class="occ-word">תפוס</span></div>
+  </div>
+  <div id="saveStatus" style="font-size:11.5px;color:var(--muted2);margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+    <span id="saveStatusText"></span>
+  </div>
+
+  <div class="about-banner">
+    <div class="tag">🤝 מיזם קהילתי</div>
+    <div class="q">נמאס לכם להגיע למגרש ולגלות שהוא תפוס?</div>
+    <p>בדיוק בשביל זה הקמנו את "פנוי או תפוס" — לחסוך לכם את הזמן היקר הזה. זה כולנו ביחד: כל אחד שמעדכן סטטוס עוזר לכולם לדעת איפה יש מקום לשחק, ברגע האמת. תעדכנו, תשתפו, ותבואו למגרש בידיעה שהוא מחכה לכם.</p>
+  </div>
+
+  <div class="hairline-gold"></div>
+
+  <div class="filters">
+    <div class="chips" id="sportChips"></div>
+  </div>
+  <div class="filters">
+    <select id="citySelect"><option value="all">כל הערים</option></select>
+    <div class="search-wrap"><input type="text" id="searchInput" placeholder="חיפוש מגרש..."></div>
+  </div>
+
+  <div class="grid" id="courtsGrid"></div>
+  <div class="empty" id="emptyState" style="display:none;">
+    <div class="empty-title">אין עדיין מגרשים</div>
+    <div>לחץ מנהל 🔒 ואז "הוספת מגרש" כדי להתחיל</div>
+  </div>
+
+  <div class="hairline-gold"></div>
+  <div style="text-align:center;font-size:11.5px;color:var(--muted2);line-height:1.7;padding:4px 12px 8px;">
+    למען ההגינות של כולנו: משתמש שיעשה צ'ק-אין למגרש בלי שהוא באמת משחק בו — רק כדי "לתפוס" מקום — צפוי להיות מורחק וחסום לצמיתות מהמכשיר שממנו נכנס לאפליקציה. בואו נשמור על זה הוגן, לכולם 🤝
+    <br>
+    <button id="privacyLinkFooter" style="background:none;border:none;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:11.5px;">מדיניות פרטיות</button>
+  </div>
+</div>
+
+<!-- Admin passcode modal -->
+<div class="overlay" id="adminModal">
+  <div class="modal" style="max-width:340px;">
+    <div class="modal-head">
+      <div class="modal-title">כניסת מנהל</div>
+      <button class="modal-close" id="closeAdminModal">✕</button>
+    </div>
+    <div class="field">
+      <label>קוד גישה</label>
+      <input type="password" id="adminPass" placeholder="הקוד שלך" autocomplete="off">
+    </div>
+    <div class="hint">רק מי שיודע את הקוד יכול להוסיף/למחוק מגרשים. אפשר לשנות את הקוד ישירות בקובץ.</div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelAdmin">ביטול</button>
+      <button class="btn btn-primary" id="confirmAdmin">כניסה</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add court modal -->
+<div class="overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">הוספת מגרש</div>
+      <button class="modal-close" id="closeAddModal">✕</button>
+    </div>
+    <div class="field">
+      <label>שם המגרש</label>
+      <input type="text" id="newName" placeholder='למשל: מגרש בי"ס יגאל אלון'>
+    </div>
+    <div class="field">
+      <label>עיר</label>
+      <input type="text" id="newCity" placeholder="למשל: תל אביב">
+    </div>
+    <div class="field">
+      <label>ענף ספורט</label>
+      <div class="sport-grid" id="newSportGrid"></div>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">מגרש מקורה</span>
+      <div class="switch" id="newIndoorSwitch"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelAdd">ביטול</button>
+      <button class="btn btn-primary" id="confirmAdd">הוספת מגרש</button>
+    </div>
+  </div>
+</div>
+
+<!-- Check-in modal -->
+<div class="overlay" id="checkinModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">התחלנו לשחק</div>
+      <button class="modal-close" id="closeCheckinModal">✕</button>
+    </div>
+    <div class="field">
+      <label>כמה שחקנים משחקים</label>
+      <div class="stepper" style="justify-content:center;gap:16px;">
+        <button id="ciPlayersMinus">−</button>
+        <span id="ciPlayersVal" style="font-size:20px;">2</span>
+        <button id="ciPlayersPlus">+</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>משך משוער</label>
+      <select id="ciDuration">
+        <option value="30">30 דקות</option>
+        <option value="60" selected>שעה</option>
+        <option value="90">שעה וחצי</option>
+        <option value="120">שעתיים</option>
+        <option value="999">מעל שעתיים (בלי הגבלת זמן)</option>
+      </select>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">חסרים לנו שחקנים</span>
+      <div class="switch" id="ciNeedSwitch"></div>
+    </div>
+    <div class="field" id="ciNeedCountWrap" style="display:none;">
+      <label>כמה שחקנים חסרים</label>
+      <div class="stepper" style="justify-content:center;gap:16px;">
+        <button id="ciNeedMinus">−</button>
+        <span id="ciNeedVal" style="font-size:20px;">1</span>
+        <button id="ciNeedPlus">+</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelCheckin">ביטול</button>
+      <button class="btn btn-primary" id="submitCheckin">התחלנו לשחק</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stats modal -->
+<div class="overlay" id="statsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">📊 הסטטיסטיקה שלי</div>
+      <button class="modal-close" id="closeStatsModal">✕</button>
+    </div>
+    <div class="field">
+      <label>הכינוי שלי (אופציונלי — יוצג ליד המגרש כשאתה משחק)</label>
+      <input type="text" id="nicknameInput" placeholder="למשל: דני, שחקן־על..." maxlength="20">
+    </div>
+    <div id="tierBadgeRow" style="display:none;margin-bottom:10px;text-align:center;font-size:13px;color:var(--muted);"></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <div style="flex:1;background:#0d1319;border:1px solid var(--border-soft);border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;" id="statsGamesCount">0</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">משחקים</div>
+      </div>
+      <div style="flex:1;background:#0d1319;border:1px solid var(--border-soft);border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:var(--green);" id="statsWinsCount">0</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px;" id="statsWinsLabel">ניצחונות</div>
+      </div>
+      <div style="flex:1;background:#0d1319;border:1px solid var(--border-soft);border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;" id="statsTimeTotal">0</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">דקות שיחקת</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px;">משחקים אחרונים</div>
+    <div id="statsHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;"></div>
+    <div class="hint" id="statsEmptyHint" style="display:none;">עדיין אין היסטוריה — תתחיל לשחק ותראה כאן את הפעילות שלך.</div>
+    <div style="font-size:12px;color:var(--muted);font-weight:600;margin:14px 0 8px;">🏆 הכי פעילים (כולם)</div>
+    <div id="leaderboardList" style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Admin user management -->
+<div class="overlay" id="usersModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">👥 ניהול משתמשים</div>
+      <button class="modal-close" id="closeUsersModal">✕</button>
+    </div>
+    <div class="hint" style="margin-bottom:12px;">רשימת כל מי שהתחבר לאפליקציה. חסימה מונעת כניסה חוזרת עם אותו מספר טלפון.</div>
+    <div id="usersList" style="display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto;"></div>
+    <div class="hint" id="usersEmptyHint" style="display:none;">עדיין אין משתמשים רשומים.</div>
+  </div>
+</div>
+
+<!-- Partner finder board -->
+<div class="overlay" id="partnerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">🤝 מחפש/ת שותפים</div>
+      <button class="modal-close" id="closePartnerModal">✕</button>
+    </div>
+    <button class="btn btn-primary btn-sm" id="newPartnerPostBtn" style="width:100%;margin-bottom:14px;">+ בקשה חדשה</button>
+    <div id="partnerList" style="display:flex;flex-direction:column;max-height:420px;overflow-y:auto;"></div>
+    <div class="hint" id="partnerEmptyHint" style="display:none;">אין עדיין בקשות פתוחות — תהיה הראשון לפרסם!</div>
+  </div>
+</div>
+
+<!-- New partner post -->
+<div class="overlay" id="newPartnerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">בקשת שותפים חדשה</div>
+      <button class="modal-close" id="closeNewPartnerModal">✕</button>
+    </div>
+    <div class="field">
+      <label>ענף ספורט</label>
+      <div class="sport-grid" id="partnerSportGrid"></div>
+    </div>
+    <div class="field">
+      <label>עיר</label>
+      <input type="text" id="partnerCity" placeholder="באיזו עיר?">
+    </div>
+    <div class="field">
+      <label>מתי (יום/תאריך ושעה)</label>
+      <input type="text" id="partnerDay" placeholder="למשל: יום שלישי 19:00" maxlength="40">
+    </div>
+    <div class="field">
+      <label>גיל (שלך, או טווח מבוקש)</label>
+      <input type="text" id="partnerAge" placeholder="למשל: 28 או 25-35" maxlength="15">
+    </div>
+    <div class="field">
+      <label>כדורים</label>
+      <div class="sport-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="sport-opt" data-ball="me" id="ballOptMe">אני מביא/ה</div>
+        <div class="sport-opt" data-ball="need" id="ballOptNeed">מחפש/ת שמישהו יביא</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>הערה קצרה (אופציונלי)</label>
+      <input type="text" id="partnerNote" placeholder="למשל: רמה בינונית, כיף לשחק" maxlength="60">
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelPartnerPost">ביטול</button>
+      <button class="btn btn-primary" id="confirmPartnerPost">פרסום</button>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy policy -->
+<div class="overlay" id="privacyModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">מדיניות פרטיות</div>
+      <button class="modal-close" id="closePrivacyModal">✕</button>
+    </div>
+    <div style="font-size:13px;color:var(--text);line-height:1.7;max-height:60vh;overflow-y:auto;">
+      <p style="color:var(--muted2);font-size:11px;margin-bottom:14px;">עודכן לאחרונה: יולי 2026</p>
+
+      <div style="background:#0d1319;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+        <b style="color:var(--text);">בקצרה:</b> האפליקציה אוספת מידע מינימלי — שם משתמש ומזהה מכשיר טכני — רק כדי לזהות משתמשים בתוך האפליקציה ולמנוע ניצול לרעה (כמו צ'ק-אין כוזב). המידע לא נמכר, לא משותף עם צד שלישי, ולא משמש לשיווק.
+      </div>
+
+      <div class="eyebrow">איזה מידע נאסף</div>
+      <p>
+        <b>שם משתמש</b> — מה שמקלידים בהתחברות, מוצג לאחרים בזמן צ'ק-אין למגרש.<br>
+        <b>מזהה מכשיר</b> — קוד טכני אקראי במכשיר, לא מזהה אישית בפני עצמו.<br>
+        <b>נתוני פעילות</b> — אילו מגרשים, זמני צ'ק-אין/סיום, ודיווחי מצב מגרש שדיווחתם.
+      </p>
+      <p>האפליקציה <b>לא</b> אוספת טלפון, אימייל, מיקום GPS מדויק, או מידע נוסף.</p>
+
+      <div class="eyebrow">למה המידע נאסף</div>
+      <p>
+        לזהות מי מעדכן סטטוס מגרש ולמנוע צ'ק-אין כוזב · לאפשר מועדפים והיסטוריה אישית (נשמרים רק במכשיר שלכם) · לאפשר למנהל לחסום הפרות של כללי ההגינות.
+      </p>
+
+      <div class="eyebrow">בהסכמה מרצון</div>
+      <p>מסירת שם משתמש היא תנאי לשימוש באפליקציה — בלעדיו לא ניתן לעשות צ'ק-אין. ניתן לבחור לא להשתמש כלל.</p>
+
+      <div class="eyebrow">איפה המידע נשמר</div>
+      <p>מידע משותף (מגרשים, מדריך משתמשים) נשמר בשירותי הענן של Google Firebase. המידע האישי שלכם נשמר <b>רק במכשיר שלכם</b>, לא מועבר החוצה.</p>
+
+      <div class="eyebrow">מי רואה את המידע</div>
+      <p>
+        שם המשתמש מוצג לכולם, אך ורק כשיש צ'ק-אין פעיל · מזהה המכשיר נגיש רק למנהל · ההיסטוריה האישית שלכם לא נראית לאף אחד.
+      </p>
+
+      <div class="eyebrow">הזכויות שלכם</div>
+      <p>
+        <b>עיון/מחיקה</b> — אפשר לבקש מהמנהל לראות או למחוק את הרשומה שלכם.<br>
+        <b>מחיקה עצמית</b> — מחיקת נתוני האתר בדפדפן מוחקת את המידע האישי במכשיר שלכם.
+      </p>
+
+      <div class="eyebrow">אבטחה ושינויים</div>
+      <p>אנו נוקטים באמצעים סבירים להגנת המידע, אך אין אפשרות להבטיח אבטחה מוחלטת — הימנעו משיתוף מידע רגיש בהערות. המדיניות עשויה להתעדכן מעת לעת; המשך שימוש לאחר עדכון מהווה הסכמה.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" id="closePrivacyModal2" style="width:100%;">סגירה</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin issues dashboard -->
+<div class="overlay" id="issuesModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">🛠 דוח תקלות</div>
+      <button class="modal-close" id="closeIssuesModal">✕</button>
+    </div>
+    <div id="issuesList" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;"></div>
+    <div class="hint" id="issuesEmptyHint" style="display:none;">אין תקלות מדווחות כרגע — הכול תקין 👍</div>
+  </div>
+</div>
+
+<!-- Finish game modal -->
+<div class="overlay" id="finishModal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <div class="modal-title">🏁 סיימתם לשחק</div>
+      <button class="modal-close" id="closeFinishModal">✕</button>
+    </div>
+    <div class="hint" style="margin-bottom:12px;">אופציונלי — לרשום איך הלך, כמו בטניס: כמה סטים/משחקונים שיחקתם ובכמה ניצחתם.</div>
+    <div class="field">
+      <label>כמה סטים/משחקונים שיחקתם</label>
+      <div class="stepper" style="justify-content:center;gap:16px;">
+        <button id="finishPlayedMinus">−</button>
+        <span id="finishPlayedVal" style="font-size:20px;">0</span>
+        <button id="finishPlayedPlus">+</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>כמה ניצחתם מתוכם</label>
+      <div class="stepper" style="justify-content:center;gap:16px;">
+        <button id="finishWonMinus">−</button>
+        <span id="finishWonVal" style="font-size:20px;">0</span>
+        <button id="finishWonPlus">+</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="finishSkip">דלג</button>
+      <button class="btn btn-primary" id="finishSave">שמור וסיים</button>
+    </div>
+  </div>
+</div>
+
+<!-- Overdue "still playing?" modal -->
+<div class="overlay" id="overdueModal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <div class="modal-title">⏰ עדיין משחקים?</div>
+    </div>
+    <div id="overdueModalText" style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:6px;"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="overdueStillPlaying">כן, עוד קצת</button>
+      <button class="btn btn-danger" id="overdueFinished">לא, סיימנו</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete confirm modal -->
+<div class="overlay" id="deleteModal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <div class="modal-title">מחיקת מגרש</div>
+      <button class="modal-close" id="closeDeleteModal">✕</button>
+    </div>
+    <div id="deleteModalText" style="font-size:13.5px;color:var(--muted);line-height:1.6;"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelDelete">ביטול</button>
+      <button class="btn btn-danger" id="confirmDelete">מחיקה</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyASlgMAfX84AFwi0eB11cH5hN2PF9i6EzE",
+  authDomain: "free-or-taken.firebaseapp.com",
+  projectId: "free-or-taken",
+  storageBucket: "free-or-taken.firebasestorage.app",
+  messagingSenderId: "407916831387",
+  appId: "1:407916831387:web:a8e0b7d44b508c23965c3e",
+  measurementId: "G-3GBQFPTXX5"
+};
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+
+// ===== localStorage helpers for personal (per-device) data =====
+function lsGet(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw !== null ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+function lsSet(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){ console.log('localStorage write failed:', e); }
+}
+
+const ICON_LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const ICON_UNLOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9"/></svg>';
+const ICON_SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const ICON_MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+
+const SPORTS = [
+  {id:'basketball', name:'כדורסל'},
+  {id:'football', name:'כדורגל'},
+  {id:'tennis', name:'טניס'},
+  {id:'padel', name:'פאדל'},
+  {id:'volleyball', name:'כדורעף'},
+  {id:'other', name:'אחר'},
+];
+const sportMap = Object.fromEntries(SPORTS.map(s=>[s.id,s]));
+
+const SPORT_ICON_PATHS = {
+  basketball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.4 3.8 5.7 3.8 9s-1.4 6.6-3.8 9M12 3C9.6 5.4 8.2 8.7 8.2 12s1.4 6.6 3.8 9"/>',
+  football: '<circle cx="12" cy="12" r="9"/><path d="M12 7.2l2.8 2-1 3.3h-3.6l-1-3.3 2.8-2Z"/><path d="M12 3v4.2M4.8 8.4l3.6 1.1M4.8 15.6l3.8-2.7M19.2 8.4l-3.6 1.1M19.2 15.6l-3.8-2.7M12 21v-4"/>',
+  tennis: '<circle cx="12" cy="12" r="9"/><path d="M6 5.5c2.6 1.8 2.6 11.2 0 13M18 5.5c-2.6 1.8-2.6 11.2 0 13"/>',
+  padel: '<ellipse cx="12" cy="8.5" rx="5.5" ry="6.5"/><path d="M12 15v6"/><circle cx="10" cy="7" r="0.5" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="0.5" fill="currentColor" stroke="none"/><circle cx="12" cy="9.5" r="0.5" fill="currentColor" stroke="none"/><circle cx="9.5" cy="10.5" r="0.5" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.5" r="0.5" fill="currentColor" stroke="none"/>',
+  volleyball: '<circle cx="12" cy="12" r="9"/><path d="M12 3c3.5 2 5.2 5.6 5.2 9M12 3c-3.2 1.8-5 5-5.2 9M3.3 13.5c3.5-1 7 0 8.9 2.6M20.7 13.5c-3.5-1-7 0-8.9 2.6"/>',
+  other: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
+};
+function sportIcon(id, size){
+  size = size || 15;
+  const paths = SPORT_ICON_PATHS[id] || SPORT_ICON_PATHS.other;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;display:inline-block;">${paths}</svg>`;
+}
+
+// sport-specific condition checks - toggleable on each court's card,
+// stored per-court in court.conditions[id]
+const SPORT_COLORS = {
+  tennis: '#8A9A3C',
+  football: '#5C7A99',
+  basketball: '#C9752F',
+  padel: '#3FA8A0',
+  volleyball: '#7B5EA7',
+  other: '#c6a15b',
+};
+
+const SPORT_CONDITIONS = {
+  basketball: [
+    { id:'rimBent',        onLabel:'🛠 טבעת עקומה/שבורה',   offLabel:'טבעת תקינה' },
+    { id:'netMissing',     onLabel:'🥅 בלי רשת בסל',        offLabel:'יש רשת בסל' },
+    { id:'backboardCracked', onLabel:'💥 הלוח סדוק/שבור',   offLabel:'הלוח תקין' },
+  ],
+  football: [
+    { id:'goalMissing',    onLabel:'🥅 שער חסר/לא יציב',    offLabel:'שער תקין ויציב' },
+    { id:'netMissing',     onLabel:'🕸️ בלי רשת בשער',       offLabel:'יש רשת בשער' },
+    { id:'groundUneven',   onLabel:'⚠️ בור/משטח לא אחיד',   offLabel:'המשטח אחיד' },
+  ],
+  tennis: [
+    { id:'surfaceCracked', onLabel:'⚠️ משטח סדוק',          offLabel:'משטח תקין' },
+    { id:'linesFaded',     onLabel:'📏 קווי סימון לא נראים', offLabel:'קווים ברורים' },
+  ],
+  padel: [
+    { id:'glassCracked',   onLabel:'💥 זכוכית/קיר סדוק',    offLabel:'זכוכית תקינה' },
+    { id:'doorStuck',      onLabel:'🚪 דלת תקועה/לא נועלת', offLabel:'דלת תקינה' },
+    { id:'netBroken',      onLabel:'🥅 רשת תקולה',          offLabel:'רשת תקינה' },
+  ],
+  volleyball: [
+    { id:'netMissing',     onLabel:'🕸️ רשת חסרה/קרועה',     offLabel:'יש רשת' },
+    { id:'poleUnstable',   onLabel:'⚠️ עמוד לא יציב',        offLabel:'העמודים יציבים' },
+    { id:'groundUneven',   onLabel:'⚠️ משטח לא אחיד',        offLabel:'המשטח אחיד' },
+  ],
+  other: [],
+};
+
+const ADMIN_PASSCODE = 'Hh252354'; // קוד מנהל — שמור את זה בסוד
+
+let courts = [];
+
+const SEED_COURTS = [
+  {
+    id: 'seed-1',
+    name: 'בית ספר יובלים',
+    city: 'אור יהודה',
+    sport: 'tennis',
+    indoor: false,
+    wet: false,
+    conditions: {},
+    lighting: true,
+    waiting: 0,
+    session: null,
+    lat: null,
+    lng: null,
+    notes: [],
+  },
+  {
+    id: 'seed-2',
+    name: 'קניון סביונים · מגרש טניס',
+    city: 'יהוד',
+    sport: 'tennis',
+    indoor: false,
+    wet: false,
+    conditions: {},
+    lighting: true,
+    waiting: 0,
+    session: null,
+    lat: null,
+    lng: null,
+    notes: [],
+  },
+];
+let mySessions = {}; // { courtId: token }  -- only I control a session if my token matches
+let isAdmin = false;
+let activeSport = 'all';
+let activeCity = 'all';
+let searchTerm = '';
+
+const $ = (id)=>document.getElementById(id);
+
+function setSaveStatus(state, detail){
+  const el = $('saveStatusText');
+  if(!el) return;
+  if(state === 'saving'){
+    el.innerHTML = '⏳ שומר...';
+    el.style.color = 'var(--muted2)';
+  } else if(state === 'saved'){
+    el.innerHTML = '✅ נשמר';
+    el.style.color = 'var(--green)';
+  } else if(state === 'error'){
+    // don't show a scary red message in the UI - just log it quietly
+    console.log('save/load issue (recovered):', detail);
+    el.innerHTML = '';
+  } else if(state === 'loading'){
+    el.innerHTML = '⏳ טוען...';
+    el.style.color = 'var(--muted2)';
+  } else {
+    el.innerHTML = '';
+  }
+}
+
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._h);
+  toast._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function uid(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'id-' + Math.random().toString(36).slice(2) + Date.now();
+}
+
+// ===== STORAGE (courts, now backed by Firestore with real-time sync) =====
+let coreDataEverLoaded = false;
+
+async function loadCourts(){
+  try{
+    const snap = await getDoc(doc(db, 'shared', 'courts-data'));
+    courts = snap.exists() ? (snap.data().value || []) : [];
+    coreDataEverLoaded = true;
+  }catch(e){
+    console.log('loadCourts issue (recovered):', e);
+    if(!coreDataEverLoaded){
+      courts = [];
+    } else {
+      setSaveStatus('error', 'טעינה נכשלה — ממשיך להציג את מה שהיה על המסך');
+    }
+  }
+}
+
+// live sync: push updates from other users straight to the screen,
+// no more manual refresh needed
+function subscribeCourtsLive(){
+  onSnapshot(doc(db, 'shared', 'courts-data'), (snap)=>{
+    if(!snap.exists()) return;
+    if(snap.metadata.hasPendingWrites) return; // this is an echo of our own write
+    if(isDirty) return; // don't clobber a local edit that's about to save
+    courts = snap.data().value || [];
+    coreDataEverLoaded = true;
+    render();
+  }, (err)=>{ console.log('courts live-sync issue:', err); });
+}
+
+async function saveCourts(){
+  scheduleSave();
+  return true;
+}
+
+let isDirty = false;
+let saveTimer = null;
+let saveRetryCount = 0;
+
+function scheduleSave(){
+  isDirty = true;
+  setSaveStatus('saving');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(doSave, 300);
+}
+
+async function flushSave(){
+  if(isDirty){
+    clearTimeout(saveTimer);
+    await doSave();
+  }
+}
+
+const MAX_AUTO_RETRIES = 5;
+
+async function doSave(){
+  isDirty = false;
+  try{
+    await setDoc(doc(db, 'shared', 'courts-data'), { value: courts, updatedAt: Date.now() });
+    coreDataEverLoaded = true;
+    saveRetryCount = 0;
+    setSaveStatus('saved');
+    clearTimeout(doSave._clear);
+    doSave._clear = setTimeout(()=> setSaveStatus('idle'), 1800);
+    return true;
+  }catch(e){
+    console.log('save issue (retrying):', e);
+    saveRetryCount++;
+    isDirty = true;
+    if(saveRetryCount <= MAX_AUTO_RETRIES){
+      setSaveStatus('idle');
+      const wait = Math.min(6000, 900 * saveRetryCount);
+      setTimeout(doSave, wait);
+    } else {
+      setSaveStatus('error', 'האחסון לא זמין כרגע — ננסה שוב אוטומטית בפעולה הבאה');
+    }
+    return false;
+  }
+}
+
+window.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'hidden') flushSave();
+  if(document.visibilityState === 'visible' && isDirty) doSave();
+});
+window.addEventListener('pagehide', ()=> flushSave());
+window.addEventListener('online', ()=>{ if(isDirty) doSave(); });
+
+
+
+async function loadMySessions(){
+  mySessions = lsGet('my-active-sessions', {});
+}
+async function saveMySessions(){
+  lsSet('my-active-sessions', mySessions);
+}
+async function loadAdmin(){
+  isAdmin = lsGet('is-admin', false);
+}
+async function saveAdmin(v){
+  isAdmin = v;
+  lsSet('is-admin', v);
+}
+
+let theme = 'dark';
+async function loadTheme(){
+  theme = lsGet('theme-pref', 'dark');
+}
+async function saveTheme(){
+  lsSet('theme-pref', theme);
+}
+
+let favorites = new Set();
+async function loadFavorites(){
+  favorites = new Set(lsGet('favorites', []));
+}
+async function saveFavorites(){
+  lsSet('favorites', [...favorites]);
+}
+
+let gameHistory = [];
+async function loadGameHistory(){
+  gameHistory = lsGet('game-history', []);
+}
+async function saveGameHistory(){
+  lsSet('game-history', gameHistory.slice(0,200));
+}
+
+let nickname = '';
+async function loadNickname(){
+  nickname = lsGet('nickname', '');
+}
+async function saveNickname(){
+  lsSet('nickname', nickname);
+}
+
+// ===== LOGIN / USER DIRECTORY =====
+let userProfile = null; // {name}
+let deviceId = null;
+
+function genDeviceId(){
+  if(window.crypto && crypto.randomUUID) return 'dev-' + crypto.randomUUID();
+  return 'dev-' + Math.random().toString(36).slice(2) + Date.now();
+}
+
+async function loadDeviceId(){
+  let id = lsGet('device-id', null);
+  if(!id){ id = genDeviceId(); lsSet('device-id', id); }
+  deviceId = id;
+}
+
+async function loadProfile(){
+  userProfile = lsGet('user-profile', null);
+}
+async function saveProfile(){
+  lsSet('user-profile', userProfile);
+}
+
+async function loadDirectory(){
+  try{
+    const snap = await getDoc(doc(db, 'shared', 'users-directory'));
+    return snap.exists() ? (snap.data().value || {}) : {};
+  }catch(e){ console.log('loadDirectory issue:', e); return {}; }
+}
+async function saveDirectory(dir){
+  try{ await setDoc(doc(db, 'shared', 'users-directory'), { value: dir }); }catch(e){ console.log('saveDirectory issue:', e); }
+}
+
+async function loadBannedDevices(){
+  try{
+    const snap = await getDoc(doc(db, 'shared', 'banned-devices'));
+    return snap.exists() ? (snap.data().value || []) : [];
+  }catch(e){ console.log('loadBannedDevices issue:', e); return []; }
+}
+async function saveBannedDevices(list){
+  try{ await setDoc(doc(db, 'shared', 'banned-devices'), { value: list }); }catch(e){ console.log('saveBannedDevices issue:', e); }
+}
+
+async function isThisDeviceBanned(){
+  if(!deviceId) return false;
+  const list = await loadBannedDevices();
+  return list.includes(deviceId);
+}
+
+// ===== PARTNER FINDER =====
+let partnerPosts = [];
+let myPartnerTokens = {}; // { postId: token }
+
+async function loadPartnerPosts(){
+  try{
+    const snap = await getDoc(doc(db, 'shared', 'partner-posts'));
+    partnerPosts = snap.exists() ? (snap.data().value || []) : [];
+  }catch(e){ console.log('loadPartnerPosts issue:', e); partnerPosts = []; }
+}
+async function savePartnerPosts(){
+  try{ await setDoc(doc(db, 'shared', 'partner-posts'), { value: partnerPosts }); }catch(e){ console.log('savePartnerPosts issue:', e); }
+}
+async function loadMyPartnerTokens(){
+  myPartnerTokens = lsGet('my-partner-tokens', {});
+}
+async function saveMyPartnerTokens(){
+  lsSet('my-partner-tokens', myPartnerTokens);
+}
+
+async function registerOrUpdateDirectory(name){
+  const dir = await loadDirectory();
+  const key = deviceId;
+  if(!key) return null;
+  const existing = dir[key];
+  dir[key] = {
+    name,
+    deviceId: key,
+    banned: existing ? !!existing.banned : false,
+    firstSeen: existing ? existing.firstSeen : new Date().toISOString(),
+  };
+  await saveDirectory(dir);
+  return dir[key];
+}
+
+// veteran tiers, based on total logged games
+function tierInfo(gamesCount){
+  if(gamesCount >= 30) return { emoji:'🥇', label:'אלוף המגרש' };
+  if(gamesCount >= 15) return { emoji:'🥈', label:'שחקן ותיק' };
+  if(gamesCount >= 5)  return { emoji:'🥉', label:'שחקן פעיל' };
+  return null;
+}
+
+async function bumpLeaderboard(name, minutes){
+  if(!name) return;
+  try{
+    let board = {};
+    try{
+      const snap = await getDoc(doc(db, 'shared', 'leaderboard-data'));
+      board = snap.exists() ? (snap.data().value || {}) : {};
+    }catch(e){ board = {}; }
+    const entry = board[name] || { games:0, minutes:0 };
+    entry.games += 1;
+    entry.minutes += minutes;
+    board[name] = entry;
+    await setDoc(doc(db, 'shared', 'leaderboard-data'), { value: board });
+  }catch(e){ console.log('leaderboard update skipped:', e); }
+}
+
+async function loadLeaderboard(){
+  try{
+    const snap = await getDoc(doc(db, 'shared', 'leaderboard-data'));
+    return snap.exists() ? (snap.data().value || {}) : {};
+  }catch(e){ return {}; }
+}
+
+// ===== DERIVED STATE =====
+function isOccupied(court){ return !!court.session; }
+function amOwner(court){ return court.session && mySessions[court.id] && mySessions[court.id] === court.session.token; }
+function elapsedSeconds(court){
+  if(!court.session) return 0;
+  return Math.max(0, Math.floor((Date.now() - new Date(court.session.startTime).getTime())/1000));
+}
+function fmtElapsed(sec){
+  const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  const pad = (n)=>String(n).padStart(2,'0');
+  return h>0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}
+function fmtClock(iso){
+  const d = new Date(iso);
+  return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+function expectedEndClock(court){
+  const s = court.session;
+  if(s.durationMinutes >= 999) return 'ללא הגבלת זמן';
+  const end = new Date(new Date(s.startTime).getTime() + s.durationMinutes*60000);
+  return end.getHours().toString().padStart(2,'0') + ':' + end.getMinutes().toString().padStart(2,'0');
+}
+
+// ===== RENDER =====
+function renderSportChips(){
+  const el = $('sportChips');
+  el.innerHTML = '';
+  const allChip = document.createElement('div');
+  allChip.className = 'chip' + (activeSport==='all' ? ' active':'');
+  allChip.textContent = 'הכל';
+  allChip.onclick = ()=>{ activeSport='all'; render(); };
+  el.appendChild(allChip);
+  SPORTS.forEach(s=>{
+    const c = document.createElement('div');
+    c.className = 'chip' + (activeSport===s.id ? ' active':'');
+    c.innerHTML = `${sportIcon(s.id, 13)} ${s.name}`;
+    c.onclick = ()=>{ activeSport=s.id; render(); };
+    el.appendChild(c);
+  });
+  const partnerChip = document.createElement('div');
+  partnerChip.className = 'chip partner-chip';
+  partnerChip.id = 'partnerFab';
+  partnerChip.innerHTML = `🤝 מחפש/ת שותפים${partnerPosts.length > 0 ? `<span class="fab-badge-inline">${partnerPosts.length > 99 ? '99+' : partnerPosts.length}</span>` : ''}`;
+  partnerChip.onclick = ()=>{ renderPartnerList(); $('partnerModal').classList.add('open'); };
+  el.appendChild(partnerChip);
+}
+
+function renderCitySelect(){
+  const sel = $('citySelect');
+  const cities = Array.from(new Set(courts.map(c=>c.city).filter(Boolean))).sort();
+  const current = sel.value || 'all';
+  sel.innerHTML = '<option value="all">כל הערים</option>' + cities.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  sel.value = cities.includes(current) ? current : 'all';
+  activeCity = sel.value;
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function courtCardHtml(court){
+  const occ = isOccupied(court);
+  const owner = amOwner(court);
+  const sport = sportMap[court.sport] || sportMap.other;
+
+  const sportConditions = SPORT_CONDITIONS[court.sport] || [];
+  const conditions = court.conditions || {};
+  const sportBadges = sportConditions.map(c=>{
+    const on = !!conditions[c.id];
+    return `<span class="badge ${on ? 'warn' : 'ok'}" data-toggle-sport="${c.id}" data-id="${court.id}">${on ? c.onLabel : c.offLabel}</span>`;
+  }).join('');
+
+  const conditionBadges = `
+    <span class="badge ok" data-toggle="indoor" data-id="${court.id}">${court.indoor ? '🏠 מקורה' : '☀️ לא מקורה'}</span>
+    <span class="badge ${court.wet ? 'warn' : 'ok'}" data-toggle="wet" data-id="${court.id}">${court.wet ? '💧 רטוב' : 'יבש'}</span>
+    <span class="badge ${court.lighting ? 'ok' : 'warn'}" data-toggle="lighting" data-id="${court.id}">${court.lighting ? '💡 תאורה לערב' : '🌑 בלי תאורה'}</span>
+    ${sportBadges}
+  `;
+
+  let sessionBlock = '';
+  if(occ){
+    const sec = elapsedSeconds(court);
+    const playerLabel = court.session.nickname
+      ? `${court.session.tierEmoji ? court.session.tierEmoji + ' ' : ''}${escapeHtml(court.session.nickname)}`
+      : '';
+    sessionBlock = `
+      <div class="eyebrow">פרטי המשחק</div>
+      <div class="session-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="timer-label">זמן משחק</div>
+            <div class="timer" data-timer="${court.id}">${fmtElapsed(sec)}</div>
+          </div>
+          ${owner ? '<span class="owner-tag">אתם משחקים כאן</span>' : ''}
+        </div>
+        ${playerLabel ? `<div class="session-row"><span>משחק/ת</span><b>${playerLabel}</b></div>` : ''}
+        <div class="session-row"><span>התחילו ב-</span><b>${fmtClock(court.session.startTime)}</b></div>
+        <div class="session-row"><span>צפוי להסתיים סביב</span><b>${expectedEndClock(court)}</b></div>
+        <div class="session-row"><span>מספר שחקנים</span><b>${court.session.players}</b></div>
+      </div>
+      ${court.session.needsPlayers ? `
+        <div class="need-note">
+          <span>חסרים ${court.session.neededCount} שחקנים כדי לשחק</span>
+          ${!owner ? `<button class="btn btn-amber btn-sm" data-join="${court.id}">אני מצטרף!</button>` : ''}
+        </div>` : ''}
+      <div class="actions-row">
+        ${owner ? `
+          <button class="btn btn-ghost btn-sm" data-extend="${court.id}">+15 דק'</button>
+          <button class="btn btn-ghost btn-sm" data-toggleneed="${court.id}">${court.session.needsPlayers ? 'בטל חוסר שחקנים' : 'סמן שחסרים שחקנים'}</button>
+          <button class="btn btn-danger btn-sm" data-finish="${court.id}">סיימנו, המגרש התפנה</button>
+        ` : (isAdmin
+              ? `<span class="hint">רק מי שעשה צ׳ק-אין יכול לעדכן</span><button class="btn btn-ghost btn-sm" data-force-free="${court.id}">🔓 שחרר בכפייה (מנהל)</button>`
+              : `<span class="hint">רק מי שעשה צ׳ק-אין יכול לעדכן את סטטוס המגרש</span>`)}
+      </div>
+    `;
+  } else {
+    sessionBlock = `
+      <div class="actions-row">
+        <button class="btn btn-primary btn-sm" data-checkin="${court.id}">התחלנו לשחק</button>
+      </div>
+    `;
+  }
+
+  const waiting = court.waiting || 0;
+  const waitingBlock = `
+    <div class="waiting-row">
+      <span>🪑 ממתינים בחוץ לתור</span>
+      <div class="stepper">
+        <button data-wait-minus="${court.id}">−</button>
+        <span>${waiting}</span>
+        <button data-wait-plus="${court.id}">+</button>
+      </div>
+    </div>
+  `;
+
+  const notes = court.notes || [];
+  const notesBlock = `
+    <div class="notes-block">
+      ${notes.slice(0,3).map(n=> `<div class="note-line">💬 ${escapeHtml(n.text)}</div>`).join('')}
+      <div class="note-input-row">
+        <input type="text" class="note-input" data-note-input="${court.id}" placeholder="הערה קצרה (עד 36 תווים)" maxlength="36">
+        <button class="icon-mini" data-note-submit="${court.id}" title="שלח">➤</button>
+      </div>
+    </div>
+  `;
+
+  const isFav = favorites.has(court.id);
+  const longPressable = isFav && !occ;
+
+  return `
+    <div class="card ${occ ? 'occupied':'free'} ${isFav ? 'favorited-glow' : ''}" data-card-id="${court.id}" ${longPressable ? `data-longpress="${court.id}"` : ''}>
+      <div class="card-icons">
+        <div class="icon-mini ${isFav ? 'fav-on' : ''}" data-fav="${court.id}" title="מועדף"><svg width="14" height="14" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.3l-5.4 3.1 1-6.1L3.2 10l6.1-.9L12 3.5Z"/></svg></div>
+        ${isAdmin ? `<div class="icon-mini delete-mini" data-delete="${court.id}" title="מחיקה">🗑</div>` : ''}
+      </div>
+      <div class="card-top">
+        <div>
+          <div class="court-name">${sportIcon(court.sport)} ${escapeHtml(court.name)}</div>
+          <div class="court-meta">
+            <span>${escapeHtml(court.city)}</span> · <span>${sport.name}</span>
+          </div>
+          ${longPressable ? `<div style="font-size:10.5px;color:var(--muted2);margin-top:2px;">👆 לחיצה ארוכה = צ׳ק-אין מהיר</div>` : ''}
+        </div>
+        <div style="text-align:left;">
+          <div class="eyebrow" style="text-align:left;">סטטוס</div>
+          <div class="status-pill ${occ ? 'occupied':'free'}">
+            <span class="dot ${occ ? 'pulse':''}"></span>${occ ? 'תפוס' : 'פנוי'}
+          </div>
+        </div>
+      </div>
+      <div class="eyebrow">מצב המגרש</div>
+      <div class="court-meta" style="margin-bottom:2px;">${conditionBadges}</div>
+      ${sessionBlock}
+      ${waitingBlock}
+      ${notesBlock}
+    </div>
+  `;
+}
+
+function flashCard(courtId){
+  const el = document.querySelector(`[data-card-id="${courtId}"]`);
+  if(!el) return;
+  el.classList.remove('just-changed');
+  void el.offsetWidth; // restart animation
+  el.classList.add('just-changed');
+  setTimeout(()=> el.classList.remove('just-changed'), 1000);
+}
+
+function render(){
+  renderSportChips();
+  renderCitySelect();
+  $('addCourtBtn').style.display = isAdmin ? 'inline-block' : 'none';
+  $('addCourtBtn').textContent = '+ מגרש';
+  $('issuesBtn').style.display = isAdmin ? 'flex' : 'none';
+  $('usersBtn').style.display = isAdmin ? 'flex' : 'none';
+  $('adminBtn').classList.toggle('on', isAdmin);
+  $('adminBtn').innerHTML = isAdmin ? ICON_UNLOCK : ICON_LOCK;
+
+  let list = courts.slice();
+  if(activeSport !== 'all') list = list.filter(c=>c.sport === activeSport);
+  if(activeCity !== 'all') list = list.filter(c=>c.city === activeCity);
+  if(searchTerm) list = list.filter(c=>c.name.toLowerCase().includes(searchTerm) || c.city.toLowerCase().includes(searchTerm));
+
+  // favorites first, then occupied first, then free
+  list.sort((a,b)=> (favorites.has(b.id)?1:0) - (favorites.has(a.id)?1:0) || (isOccupied(b)?1:0) - (isOccupied(a)?1:0));
+
+  const grid = $('courtsGrid');
+  if(list.length === 0){
+    grid.innerHTML = '';
+    $('emptyState').style.display = 'block';
+    $('emptyState').querySelector('.empty-title').textContent = courts.length===0 ? 'אין עדיין מגרשים' : 'לא נמצאו מגרשים';
+    $('emptyState').querySelector('div:last-child').textContent = courts.length===0 ? 'לחץ מנהל 🔒 ואז "הוספת מגרש" כדי להתחיל' : 'נסה לשנות את הסינון או החיפוש';
+  } else {
+    $('emptyState').style.display = 'none';
+    grid.innerHTML = list.map(courtCardHtml).join('');
+  }
+  bindCardEvents();
+}
+
+function bindCardEvents(){
+  document.querySelectorAll('[data-checkin]').forEach(b=> b.onclick = ()=> openCheckin(b.getAttribute('data-checkin')));
+  document.querySelectorAll('[data-finish]').forEach(b=> b.onclick = ()=> openFinishModal(b.getAttribute('data-finish')));
+  document.querySelectorAll('[data-force-free]').forEach(b=> b.onclick = ()=> forceFreeSession(b.getAttribute('data-force-free')));
+  document.querySelectorAll('[data-extend]').forEach(b=> b.onclick = ()=> extendSession(b.getAttribute('data-extend')));
+  document.querySelectorAll('[data-toggleneed]').forEach(b=> b.onclick = ()=> toggleNeedFromCard(b.getAttribute('data-toggleneed')));
+  document.querySelectorAll('[data-join]').forEach(b=> b.onclick = ()=> joinSession(b.getAttribute('data-join')));
+  document.querySelectorAll('[data-wait-plus]').forEach(b=> b.onclick = ()=> changeWaiting(b.getAttribute('data-wait-plus'), 1));
+  document.querySelectorAll('[data-wait-minus]').forEach(b=> b.onclick = ()=> changeWaiting(b.getAttribute('data-wait-minus'), -1));
+  document.querySelectorAll('[data-delete]').forEach(b=> b.onclick = ()=> openDeleteConfirm(b.getAttribute('data-delete')));
+  document.querySelectorAll('[data-toggle]').forEach(b=> b.onclick = ()=> toggleCondition(b.getAttribute('data-id'), b.getAttribute('data-toggle')));
+  document.querySelectorAll('[data-toggle-sport]').forEach(b=> b.onclick = ()=> toggleSportCondition(b.getAttribute('data-id'), b.getAttribute('data-toggle-sport')));
+  document.querySelectorAll('[data-fav]').forEach(b=> b.onclick = ()=> toggleFavorite(b.getAttribute('data-fav')));
+  document.querySelectorAll('[data-note-submit]').forEach(b=> b.onclick = ()=>{
+    const id = b.getAttribute('data-note-submit');
+    const input = document.querySelector(`[data-note-input="${id}"]`);
+    if(input && input.value.trim()) addNote(id, input.value.trim());
+  });
+  document.querySelectorAll('[data-note-input]').forEach(inp=>{
+    inp.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' && inp.value.trim()) addNote(inp.getAttribute('data-note-input'), inp.value.trim());
+    });
+  });
+  bindLongPress();
+}
+
+// ===== LONG PRESS QUICK CHECK-IN (favorited + free courts) =====
+function bindLongPress(){
+  document.querySelectorAll('[data-longpress]').forEach(card=>{
+    const id = card.getAttribute('data-longpress');
+    let pressTimer = null;
+    let firedLongPress = false;
+    const start = (e)=>{
+      if(e.target.closest('button') || e.target.closest('.icon-mini') || e.target.closest('input')) return;
+      firedLongPress = false;
+      pressTimer = setTimeout(()=>{
+        firedLongPress = true;
+        quickCheckIn(id);
+      }, 600);
+    };
+    const cancel = ()=>{ clearTimeout(pressTimer); };
+    card.addEventListener('touchstart', start, { passive:true });
+    card.addEventListener('touchend', cancel);
+    card.addEventListener('touchmove', cancel);
+    card.addEventListener('mousedown', start);
+    card.addEventListener('mouseup', cancel);
+    card.addEventListener('mouseleave', cancel);
+  });
+}
+
+async function quickCheckIn(courtId){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court || court.session) return;
+  const token = uid();
+  const tier = tierInfo(gameHistory.length);
+  court.session = {
+    token,
+    startTime: new Date().toISOString(),
+    durationMinutes: 60,
+    players: 2,
+    needsPlayers: false,
+    neededCount: 0,
+    nickname: nickname || '',
+    tierEmoji: tier ? tier.emoji : '',
+  };
+  mySessions[courtId] = token;
+  render();
+  flashCard(courtId);
+  await Promise.all([saveCourts(), saveMySessions()]);
+  toast('⚡ צ׳ק-אין מהיר — בהצלחה!');
+}
+
+async function addNote(courtId, text){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court) return;
+  if(!court.notes) court.notes = [];
+  court.notes.unshift({ text: text.slice(0,36), at: new Date().toISOString() });
+  court.notes = court.notes.slice(0,20);
+  render();
+  await saveCourts();
+}
+
+// ===== TICK (live timers, cheap update without full re-render) =====
+setInterval(()=>{
+  document.querySelectorAll('[data-timer]').forEach(el=>{
+    const id = el.getAttribute('data-timer');
+    const court = courts.find(c=>c.id===id);
+    if(court && court.session){
+      el.textContent = fmtElapsed(elapsedSeconds(court));
+    }
+  });
+}, 1000);
+
+// ===== REMINDERS: warn ~10 min before expected end, ask "still playing?" once overdue =====
+const remindedTokens = new Set();
+const askedOverdueTokens = new Set();
+setInterval(()=>{
+  courts.forEach(court=>{
+    if(!court.session || !amOwner(court)) return;
+    const s = court.session;
+    if(s.durationMinutes >= 999) return; // open-ended sessions skip reminders
+    const token = s.token;
+    const elapsedMin = elapsedSeconds(court) / 60;
+    const remaining = s.durationMinutes - elapsedMin;
+
+    if(remaining <= 10 && remaining > 0 && !remindedTokens.has(token)){
+      remindedTokens.add(token);
+      toast(`⏰ המגרש "${court.name}" שלך אמור להתפנות בעוד כ-${Math.max(1,Math.round(remaining))} דקות`);
+      if(window.Notification && Notification.permission === 'granted'){
+        try{ new Notification('פנוי או תפוס', { body: `המגרש "${court.name}" שלך עומד להתפנות בקרוב` }); }catch(e){}
+      }
+    }
+
+    if(remaining <= 0 && !askedOverdueTokens.has(token)){
+      askedOverdueTokens.add(token);
+      askStillPlaying(court.id);
+    }
+  });
+}, 30000);
+
+function askStillPlaying(courtId){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court || !amOwner(court)) return;
+  overdueTargetId = courtId;
+  $('overdueModalText').textContent = `הזמן שהגדרת עבור "${court.name}" עבר. עדיין משחקים שם?`;
+  $('overdueModal').classList.add('open');
+}
+let overdueTargetId = null;
+
+// manual refresh only (no automatic polling) - avoids racing with in-flight saves
+async function manualRefresh(){
+  await flushSave();
+  setSaveStatus('loading');
+  await loadCourts();
+  render();
+  setSaveStatus('idle');
+}
+
+// ===== ACTIONS =====
+async function toggleCondition(courtId, field){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court) return;
+  if(field==='indoor') court.indoor = !court.indoor;
+  if(field==='wet') court.wet = !court.wet;
+  if(field==='lighting') court.lighting = !court.lighting;
+  render();
+  await saveCourts();
+}
+
+async function toggleSportCondition(courtId, conditionId){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court) return;
+  if(!court.conditions) court.conditions = {};
+  court.conditions[conditionId] = !court.conditions[conditionId];
+  render();
+  await saveCourts();
+}
+
+async function toggleFavorite(courtId){
+  if(favorites.has(courtId)) favorites.delete(courtId);
+  else favorites.add(courtId);
+  render();
+  await saveFavorites();
+}
+
+async function changeWaiting(courtId, delta){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court) return;
+  court.waiting = Math.max(0, (court.waiting||0) + delta);
+  render();
+  await saveCourts();
+}
+
+async function endSession(courtId, setsPlayed, setsWon){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court) return;
+  if(!amOwner(court)){
+    toast('⚠️ לא הצלחנו לזהות שאתם אלו שעשו צ׳ק-אין (יכול לקרות אחרי תקלת שמירה) — מנהל יכול לשחרר את המגרש');
+    return;
+  }
+  const playedMinutes = Math.round(elapsedSeconds(court)/60);
+  gameHistory.unshift({
+    courtId: court.id,
+    courtName: court.name,
+    city: court.city,
+    sport: court.sport,
+    players: court.session.players,
+    minutes: playedMinutes,
+    setsPlayed: setsPlayed || 0,
+    setsWon: setsWon || 0,
+    endedAt: new Date().toISOString(),
+  });
+  court.session = null;
+  delete mySessions[courtId];
+  render();
+  flashCard(courtId);
+  await Promise.all([saveCourts(), saveMySessions(), saveGameHistory(), bumpLeaderboard(nickname, playedMinutes)]);
+  toast('המגרש התפנה 🎉');
+}
+
+async function forceFreeSession(courtId){
+  if(!isAdmin) return;
+  const court = courts.find(c=>c.id===courtId);
+  if(!court || !court.session) return;
+  court.session = null;
+  render();
+  flashCard(courtId);
+  await saveCourts();
+  toast('שוחרר על ידי מנהל 🔓');
+}
+
+async function extendSession(courtId){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court || !amOwner(court)) return;
+  court.session.durationMinutes += 15;
+  render();
+  await saveCourts();
+}
+
+async function toggleNeedFromCard(courtId){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court || !amOwner(court)) return;
+  court.session.needsPlayers = !court.session.needsPlayers;
+  if(court.session.needsPlayers && !court.session.neededCount) court.session.neededCount = 1;
+  render();
+  await saveCourts();
+}
+
+async function joinSession(courtId){
+  const court = courts.find(c=>c.id===courtId);
+  if(!court || !court.session) return;
+  court.session.players += 1;
+  court.session.neededCount = Math.max(0, court.session.neededCount - 1);
+  if(court.session.neededCount === 0) court.session.needsPlayers = false;
+  render();
+  await saveCourts();
+  toast('נרשמת כמצטרף למשחק 🙌');
+}
+
+// ===== CHECK-IN MODAL =====
+let checkinTargetId = null;
+let ciPlayers = 2;
+let ciNeedOn = false;
+let ciNeedCount = 1;
+
+function openCheckin(courtId){
+  checkinTargetId = courtId;
+  ciPlayers = 2; ciNeedOn = false; ciNeedCount = 1;
+  $('ciPlayersVal').textContent = ciPlayers;
+  $('ciNeedVal').textContent = ciNeedCount;
+  $('ciNeedSwitch').classList.remove('on');
+  $('ciNeedCountWrap').style.display = 'none';
+  $('ciDuration').value = '60';
+  $('checkinModal').classList.add('open');
+}
+$('closeCheckinModal').onclick = ()=> $('checkinModal').classList.remove('open');
+$('cancelCheckin').onclick = ()=> $('checkinModal').classList.remove('open');
+$('ciPlayersMinus').onclick = ()=>{ ciPlayers = Math.max(1, ciPlayers-1); $('ciPlayersVal').textContent = ciPlayers; };
+$('ciPlayersPlus').onclick = ()=>{ ciPlayers = Math.min(12, ciPlayers+1); $('ciPlayersVal').textContent = ciPlayers; };
+$('ciNeedSwitch').onclick = ()=>{
+  ciNeedOn = !ciNeedOn;
+  $('ciNeedSwitch').classList.toggle('on', ciNeedOn);
+  $('ciNeedCountWrap').style.display = ciNeedOn ? 'block' : 'none';
+};
+$('ciNeedMinus').onclick = ()=>{ ciNeedCount = Math.max(1, ciNeedCount-1); $('ciNeedVal').textContent = ciNeedCount; };
+$('ciNeedPlus').onclick = ()=>{ ciNeedCount = Math.min(6, ciNeedCount+1); $('ciNeedVal').textContent = ciNeedCount; };
+
+$('submitCheckin').onclick = async ()=>{
+  if(!checkinTargetId) return;
+  const court = courts.find(c=>c.id===checkinTargetId);
+  if(!court) return;
+  const token = uid();
+  const tier = tierInfo(gameHistory.length);
+  court.session = {
+    token,
+    startTime: new Date().toISOString(),
+    durationMinutes: parseInt($('ciDuration').value,10),
+    players: ciPlayers,
+    needsPlayers: ciNeedOn,
+    neededCount: ciNeedOn ? ciNeedCount : 0,
+    nickname: nickname || '',
+    tierEmoji: tier ? tier.emoji : '',
+  };
+  mySessions[checkinTargetId] = token;
+  $('checkinModal').classList.remove('open');
+  const justCheckedInId = checkinTargetId;
+  checkinTargetId = null;
+  render();
+  flashCard(justCheckedInId);
+  await Promise.all([saveCourts(), saveMySessions()]);
+  toast('בהצלחה! נרשמתם כמשחקים 🏆');
+};
+
+// ===== FINISH GAME (record sets played/won) =====
+let finishTargetId = null;
+let finishPlayed = 0;
+let finishWon = 0;
+
+function openFinishModal(courtId){
+  finishTargetId = courtId;
+  finishPlayed = 0;
+  finishWon = 0;
+  $('finishPlayedVal').textContent = '0';
+  $('finishWonVal').textContent = '0';
+  $('finishModal').classList.add('open');
+}
+$('closeFinishModal').onclick = ()=> $('finishModal').classList.remove('open');
+$('finishPlayedMinus').onclick = ()=>{
+  finishPlayed = Math.max(0, finishPlayed-1);
+  if(finishWon > finishPlayed) finishWon = finishPlayed;
+  $('finishPlayedVal').textContent = finishPlayed;
+  $('finishWonVal').textContent = finishWon;
+};
+$('finishPlayedPlus').onclick = ()=>{
+  finishPlayed = Math.min(20, finishPlayed+1);
+  $('finishPlayedVal').textContent = finishPlayed;
+};
+$('finishWonMinus').onclick = ()=>{
+  finishWon = Math.max(0, finishWon-1);
+  $('finishWonVal').textContent = finishWon;
+};
+$('finishWonPlus').onclick = ()=>{
+  finishWon = Math.min(finishPlayed || 20, finishWon+1);
+  $('finishWonVal').textContent = finishWon;
+};
+$('finishSkip').onclick = async ()=>{
+  const id = finishTargetId;
+  $('finishModal').classList.remove('open');
+  finishTargetId = null;
+  if(id) await endSession(id, 0, 0);
+};
+$('finishSave').onclick = async ()=>{
+  const id = finishTargetId;
+  const played = finishPlayed, won = finishWon;
+  $('finishModal').classList.remove('open');
+  finishTargetId = null;
+  if(id) await endSession(id, played, won);
+};
+
+// ===== THEME =====
+function applyTheme(){
+  document.body.classList.toggle('light', theme === 'light');
+  $('themeBtn').innerHTML = theme === 'light' ? ICON_SUN : ICON_MOON;
+}
+$('themeBtn').onclick = async ()=>{
+  theme = theme === 'light' ? 'dark' : 'light';
+  applyTheme();
+  await saveTheme();
+};
+
+// ===== STATS =====
+function renderStats(){
+  const totalGames = gameHistory.length;
+  const totalMinutes = gameHistory.reduce((sum,g)=> sum + (g.minutes||0), 0);
+  const totalSetsPlayed = gameHistory.reduce((sum,g)=> sum + (g.setsPlayed||0), 0);
+  const totalSetsWon = gameHistory.reduce((sum,g)=> sum + (g.setsWon||0), 0);
+  $('statsGamesCount').textContent = totalGames;
+  $('statsTimeTotal').textContent = totalMinutes;
+  $('statsWinsCount').textContent = totalSetsWon;
+  $('statsWinsLabel').textContent = totalSetsPlayed > 0
+    ? `ניצחונות (${Math.round(totalSetsWon/totalSetsPlayed*100)}%)`
+    : 'ניצחונות';
+
+  $('nicknameInput').value = nickname;
+
+  const tier = tierInfo(totalGames);
+  const tierRow = $('tierBadgeRow');
+  if(tier){
+    tierRow.style.display = 'block';
+    const nextTierGames = totalGames >= 30 ? null : (totalGames >= 15 ? 30 : (totalGames >= 5 ? 15 : 5));
+    tierRow.innerHTML = `${tier.emoji} <b style="color:var(--text);">${tier.label}</b>` +
+      (nextTierGames ? ` · עוד ${nextTierGames - totalGames} משחקים לדרגה הבאה` : ' · הדרגה הכי גבוהה 🎉');
+  } else {
+    tierRow.style.display = 'block';
+    tierRow.innerHTML = `עוד ${5 - totalGames} משחקים ותקבל תג "שחקן פעיל" 🥉`;
+  }
+
+  const list = $('statsHistoryList');
+  const empty = $('statsEmptyHint');
+  if(totalGames === 0){
+    list.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    list.innerHTML = gameHistory.slice(0,30).map(g=>{
+      const sport = sportMap[g.sport] || sportMap.other;
+      const d = new Date(g.endedAt);
+      const dateStr = d.toLocaleDateString('he-IL', {day:'2-digit', month:'2-digit'});
+      const setsLine = g.setsPlayed ? `${g.setsWon}/${g.setsPlayed} ניצחונות` : '';
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#0d1319;border:1px solid var(--border-soft);border-radius:10px;padding:9px 11px;font-size:12.5px;">
+          <div>
+            <div style="font-weight:600;">${sportIcon(g.sport)} ${escapeHtml(g.courtName)}</div>
+            <div style="color:var(--muted2);font-size:11px;margin-top:2px;">${escapeHtml(g.city)} · ${dateStr}${setsLine ? ' · ' + setsLine : ''}</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;color:var(--green);font-weight:700;">${g.minutes} דק'</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const lbEl = $('leaderboardList');
+  lbEl.innerHTML = '<div class="hint">טוען...</div>';
+  loadLeaderboard().then(board=>{
+    const rows = Object.entries(board).sort((a,b)=> b[1].games - a[1].games).slice(0,10);
+    if(rows.length === 0){
+      lbEl.innerHTML = '<div class="hint">אף אחד עוד לא הגדיר כינוי — תהיה הראשון!</div>';
+      return;
+    }
+    lbEl.innerHTML = rows.map(([name, data], i)=>{
+      const t = tierInfo(data.games);
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#0d1319;border:1px solid var(--border-soft);border-radius:10px;padding:8px 11px;font-size:12.5px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="color:var(--muted2);font-family:'JetBrains Mono',monospace;">${i+1}.</span>
+            <span style="font-weight:600;">${t ? t.emoji + ' ' : ''}${escapeHtml(name)}</span>
+          </div>
+          <div style="color:var(--muted);">${data.games} משחקים</div>
+        </div>
+      `;
+    }).join('');
+  });
+}
+// ===== GUIDED TOUR =====
+const TOUR_STEPS = [
+  { selector:'#adminBtn', text:'🔒 מצב מנהל — כניסה עם קוד לניהול האפליקציה: הוספת מגרשים, חסימת משתמשים, ועוד.' },
+  { selector:'#themeBtn', text:'🌙 מצב בהיר/כהה — מחליף את התאורה של האפליקציה לפי מה שנוח לעיניים שלך.' },
+  { selector:'#statsBtn', text:'📊 הסטטיסטיקה שלי — משחקים, ניצחונות, תג שחקן ותיק, והכינוי שמוצג לאחרים.' },
+  { selector:'.chip.partner-chip', text:'🤝 מחפש/ת שותפים — לוח שבו אפשר לפרסם בקשה למצוא מישהו לשחק איתו.' },
+  { selector:'[data-fav]', text:'⭐ מועדפים — לחיצה שומרת מגרש כמועדף, והוא עולה לראש הרשימה.' },
+  { selector:'.status-pill', text:'🟢/🔴 סטטוס המגרש — רואים מיד אם פנוי או תפוס, בלי לפתוח כלום.' },
+  { selector:'[data-checkin]', text:'✅ התחלנו לשחק — לוחצים כשמגיעים בפועל למגרש, כדי שכולם ידעו שהוא תפוס.' },
+  { selector:'.waiting-row', text:'🪑 ממתינים בחוץ — מסמנים כמה אנשים מחכים לתור, גם בלי שיש להם את האפליקציה.' },
+];
+let tourIndex = 0;
+
+function positionTourStep(){
+  const step = TOUR_STEPS[tourIndex];
+  const el = document.querySelector(step.selector);
+  const spot = $('tourSpot');
+  const card = $('tourCard');
+
+  if(!el){
+    // element not currently on screen - skip to next step
+    if(tourIndex < TOUR_STEPS.length - 1){ tourIndex++; positionTourStep(); }
+    else endTour();
+    return;
+  }
+
+  el.scrollIntoView({ behavior:'smooth', block:'center' });
+  setTimeout(()=>{
+    const r = el.getBoundingClientRect();
+    const pad = 8;
+    spot.style.display = 'block';
+    spot.style.top = (r.top - pad) + 'px';
+    spot.style.left = (r.left - pad) + 'px';
+    spot.style.width = (r.width + pad*2) + 'px';
+    spot.style.height = (r.height + pad*2) + 'px';
+
+    card.style.display = 'block';
+    $('tourStepLabel').textContent = `שלב ${tourIndex+1} מתוך ${TOUR_STEPS.length}`;
+    $('tourText').textContent = step.text;
+    $('tourNextBtn').textContent = tourIndex === TOUR_STEPS.length-1 ? 'סיימתי! 🎉' : 'הבא';
+
+    // position card below the spotlight, or above if too close to bottom
+    const cardH = 140;
+    let top = r.bottom + pad + 12;
+    if(top + cardH > window.innerHeight) top = Math.max(10, r.top - cardH - 12);
+    let left = Math.min(Math.max(10, r.left), window.innerWidth - 296);
+    card.style.top = top + 'px';
+    card.style.left = left + 'px';
+  }, 280);
+}
+
+function startTour(){
+  tourIndex = 0;
+  $('tourDim').classList.add('open');
+  positionTourStep();
+}
+function endTour(){
+  $('tourDim').classList.remove('open');
+  $('tourSpot').style.display = 'none';
+  $('tourCard').style.display = 'none';
+}
+$('tourBtn').onclick = startTour;
+$('tourSkipBtn').onclick = endTour;
+$('tourNextBtn').onclick = ()=>{
+  if(tourIndex < TOUR_STEPS.length - 1){
+    tourIndex++;
+    positionTourStep();
+  } else {
+    endTour();
+  }
+};
+
+$('statsBtn').onclick = ()=>{
+  renderStats();
+  $('statsModal').classList.add('open');
+};
+$('closeStatsModal').onclick = ()=> $('statsModal').classList.remove('open');
+$('nicknameInput').addEventListener('change', async (e)=>{
+  nickname = e.target.value.trim().slice(0,20);
+  await saveNickname();
+  toast(nickname ? `הכינוי שלך עודכן ל"${nickname}"` : 'הכינוי הוסר');
+});
+
+// ===== ADMIN ISSUES DASHBOARD =====
+function renderIssues(){
+  const problems = [];
+  courts.forEach(c=>{
+    const issues = [];
+    if(c.wet) issues.push('💧 רטוב');
+    const sportConds = SPORT_CONDITIONS[c.sport] || [];
+    const condState = c.conditions || {};
+    sportConds.forEach(cond=>{
+      if(condState[cond.id]) issues.push(cond.onLabel);
+    });
+    if((c.waiting||0) >= 3) issues.push(`🪑 ${c.waiting} ממתינים בחוץ`);
+    if(c.session && c.session.needsPlayers) issues.push(`👥 חסרים ${c.session.neededCount} שחקנים`);
+    if(issues.length) problems.push({ court:c, issues });
+  });
+  const list = $('issuesList');
+  const empty = $('issuesEmptyHint');
+  if(problems.length === 0){
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  list.innerHTML = problems.map(p=>{
+    const sport = sportMap[p.court.sport] || sportMap.other;
+    return `
+      <div style="background:#0d1319;border:1px solid var(--border-soft);border-radius:10px;padding:10px 12px;">
+        <div style="font-weight:600;font-size:13px;margin-bottom:5px;">${sportIcon(p.court.sport)} ${escapeHtml(p.court.name)} <span style="color:var(--muted2);font-weight:400;">· ${escapeHtml(p.court.city)}</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${p.issues.map(i=> `<span class="badge warn">${i}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+$('issuesBtn').onclick = ()=>{
+  renderIssues();
+  $('issuesModal').classList.add('open');
+};
+$('closeIssuesModal').onclick = ()=> $('issuesModal').classList.remove('open');
+
+// ===== ADMIN: USER MANAGEMENT =====
+async function renderUsers(){
+  const dir = await loadDirectory();
+  const entries = Object.values(dir).sort((a,b)=> new Date(b.firstSeen) - new Date(a.firstSeen));
+  const list = $('usersList');
+  const empty = $('usersEmptyHint');
+  if(entries.length === 0){
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  list.innerHTML = entries.map(u=> `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#0d1319;border:1px solid ${u.banned ? '#4a1a28' : 'var(--border-soft)'};border-radius:10px;padding:9px 12px;">
+      <div>
+        <div style="font-weight:600;font-size:13px;${u.banned ? 'color:var(--red);text-decoration:line-through;' : ''}">${escapeHtml(u.name)}</div>
+        <div style="color:var(--muted2);font-size:10px;margin-top:2px;font-family:'JetBrains Mono',monospace;">${escapeHtml(u.deviceId.slice(0,14))}...</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        ${u.banned
+          ? `<button class="btn btn-ghost btn-sm" data-unban="${escapeHtml(u.deviceId)}">בטל חסימה</button>`
+          : `<button class="btn btn-danger btn-sm" data-ban="${escapeHtml(u.deviceId)}">חסום</button>`}
+        <button class="icon-mini" data-delete-user="${escapeHtml(u.deviceId)}" title="מחיקת נתונים (בקשת פרטיות)">🗑</button>
+      </div>
+    </div>
+  `).join('');
+  list.querySelectorAll('[data-ban]').forEach(b=> b.onclick = ()=> setUserBanned(b.getAttribute('data-ban'), true));
+  list.querySelectorAll('[data-unban]').forEach(b=> b.onclick = ()=> setUserBanned(b.getAttribute('data-unban'), false));
+  list.querySelectorAll('[data-delete-user]').forEach(b=> b.onclick = ()=> deleteUserRecord(b.getAttribute('data-delete-user')));
+}
+async function setUserBanned(devId, banned){
+  const dir = await loadDirectory();
+  if(dir[devId]){
+    dir[devId].banned = banned;
+    await saveDirectory(dir);
+
+    const devices = await loadBannedDevices();
+    const idx = devices.indexOf(devId);
+    if(banned && idx === -1) devices.push(devId);
+    if(!banned && idx !== -1) devices.splice(idx, 1);
+    await saveBannedDevices(devices);
+
+    toast(banned ? `${dir[devId].name} נחסם` : `${dir[devId].name} שוחרר מחסימה`);
+    renderUsers();
+  }
+}
+async function deleteUserRecord(devId){
+  const dir = await loadDirectory();
+  const name = dir[devId] ? dir[devId].name : devId;
+  delete dir[devId];
+  await saveDirectory(dir);
+  toast(`הנתונים של ${name} נמחקו מהמדריך`);
+  renderUsers();
+}
+$('usersBtn').onclick = ()=>{
+  renderUsers();
+  $('usersModal').classList.add('open');
+};
+$('closeUsersModal').onclick = ()=> $('usersModal').classList.remove('open');
+
+// ===== PARTNER FINDER UI =====
+let newPartnerSport = 'basketball';
+let newPartnerBall = 'me';
+
+function renderPartnerSportGrid(){
+  const el = $('partnerSportGrid');
+  el.innerHTML = SPORTS.map(s=>`<div class="sport-opt ${newPartnerSport===s.id?'active':''}" data-psport="${s.id}">${sportIcon(s.id, 20)}<br>${s.name}</div>`).join('');
+  el.querySelectorAll('[data-psport]').forEach(o=>{
+    o.onclick = ()=>{ newPartnerSport = o.getAttribute('data-psport'); renderPartnerSportGrid(); };
+  });
+}
+function updateBallOpts(){
+  $('ballOptMe').classList.toggle('active', newPartnerBall === 'me');
+  $('ballOptNeed').classList.toggle('active', newPartnerBall === 'need');
+}
+$('ballOptMe').onclick = ()=>{ newPartnerBall = 'me'; updateBallOpts(); };
+$('ballOptNeed').onclick = ()=>{ newPartnerBall = 'need'; updateBallOpts(); };
+
+function updatePartnerBadge(){
+  // the badge now lives inline inside the partner chip in the sport-chips
+  // row, so just re-render that row to reflect the latest count
+  if($('sportChips')) renderSportChips();
+}
+
+function renderPartnerList(){
+  const list = $('partnerList');
+  const empty = $('partnerEmptyHint');
+  if(partnerPosts.length === 0){
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    updatePartnerBadge();
+    return;
+  }
+  empty.style.display = 'none';
+  const sorted = partnerPosts.slice().sort((a,b)=> new Date(b.createdAt) - new Date(a.createdAt));
+  list.innerHTML = sorted.map(p=>{
+    const sport = sportMap[p.sport] || sportMap.other;
+    const isOwner = myPartnerTokens[p.id] === p.token;
+    const ballText = p.ball === 'me' ? '🏀 מביא/ה כדור' : '🙋 מחפש/ת שיביאו כדור';
+    return `
+      <div class="partner-card">
+        <div class="partner-card-top">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${sportIcon(p.sport)} ${escapeHtml(p.name)}</div>
+            <div style="color:var(--muted2);font-size:11px;margin-top:2px;">${escapeHtml(p.city)}</div>
+          </div>
+          ${(isOwner || isAdmin) ? `<button class="icon-mini" data-del-partner="${p.id}" title="מחיקה">🗑</button>` : ''}
+        </div>
+        <div style="margin:6px 0;">
+          <span class="partner-tag">📅 ${escapeHtml(p.day)}</span>
+          <span class="partner-tag">🎂 ${escapeHtml(p.age)}</span>
+          <span class="partner-tag">${ballText}</span>
+        </div>
+        ${p.note ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">${escapeHtml(p.note)}</div>` : ''}
+        ${(p.replies||[]).map(r=> `<div class="partner-reply"><b>${escapeHtml(r.name)}:</b> ${escapeHtml(r.text)}</div>`).join('')}
+        <div class="note-input-row">
+          <input type="text" class="note-input" data-partner-reply-input="${p.id}" placeholder="מעוניין/ת? כתבו כאן..." maxlength="80">
+          <button class="icon-mini" data-partner-reply-submit="${p.id}" title="שלח">➤</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  list.querySelectorAll('[data-del-partner]').forEach(b=> b.onclick = ()=> deletePartnerPost(b.getAttribute('data-del-partner')));
+  list.querySelectorAll('[data-partner-reply-submit]').forEach(b=> b.onclick = ()=>{
+    const id = b.getAttribute('data-partner-reply-submit');
+    const input = document.querySelector(`[data-partner-reply-input="${id}"]`);
+    if(input && input.value.trim()) addPartnerReply(id, input.value.trim());
+  });
+  list.querySelectorAll('[data-partner-reply-input]').forEach(inp=>{
+    inp.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' && inp.value.trim()) addPartnerReply(inp.getAttribute('data-partner-reply-input'), inp.value.trim());
+    });
+  });
+  updatePartnerBadge();
+}
+
+async function addPartnerReply(postId, text){
+  const post = partnerPosts.find(p=>p.id===postId);
+  if(!post) return;
+  if(!post.replies) post.replies = [];
+  post.replies.push({ text: text.slice(0,80), name: nickname || (userProfile ? userProfile.name : 'משתמש'), at: new Date().toISOString() });
+  renderPartnerList();
+  await savePartnerPosts();
+}
+
+async function deletePartnerPost(postId){
+  partnerPosts = partnerPosts.filter(p=>p.id !== postId);
+  delete myPartnerTokens[postId];
+  renderPartnerList();
+  await Promise.all([savePartnerPosts(), saveMyPartnerTokens()]);
+}
+
+$('closePartnerModal').onclick = ()=> $('partnerModal').classList.remove('open');
+
+$('newPartnerPostBtn').onclick = ()=>{
+  newPartnerSport = 'basketball';
+  newPartnerBall = 'me';
+  $('partnerCity').value = '';
+  $('partnerDay').value = '';
+  $('partnerAge').value = '';
+  $('partnerNote').value = '';
+  renderPartnerSportGrid();
+  updateBallOpts();
+  $('newPartnerModal').classList.add('open');
+};
+$('closeNewPartnerModal').onclick = ()=> $('newPartnerModal').classList.remove('open');
+$('cancelPartnerPost').onclick = ()=> $('newPartnerModal').classList.remove('open');
+
+$('confirmPartnerPost').onclick = async ()=>{
+  const city = $('partnerCity').value.trim();
+  const day = $('partnerDay').value.trim();
+  const age = $('partnerAge').value.trim();
+  const note = $('partnerNote').value.trim();
+  if(!city || !day || !age){ toast('צריך למלא עיר, מתי, וגיל'); return; }
+
+  const token = uid();
+  const post = {
+    id: uid(),
+    token,
+    name: nickname || (userProfile ? userProfile.name : 'משתמש'),
+    sport: newPartnerSport,
+    city, day, age,
+    ball: newPartnerBall,
+    note,
+    replies: [],
+    createdAt: new Date().toISOString(),
+  };
+  partnerPosts.unshift(post);
+  myPartnerTokens[post.id] = token;
+  $('newPartnerModal').classList.remove('open');
+  renderPartnerList();
+  await Promise.all([savePartnerPosts(), saveMyPartnerTokens()]);
+  toast('הבקשה פורסמה 🤝');
+};
+
+// ===== ADMIN =====
+$('adminBtn').onclick = ()=>{
+  if(isAdmin){
+    saveAdmin(false).then(render);
+    toast('יצאת ממצב מנהל');
+  } else {
+    $('adminPass').value = '';
+    $('adminModal').classList.add('open');
+  }
+};
+$('closeAdminModal').onclick = ()=> $('adminModal').classList.remove('open');
+$('cancelAdmin').onclick = ()=> $('adminModal').classList.remove('open');
+$('confirmAdmin').onclick = async ()=>{
+  if($('adminPass').value === ADMIN_PASSCODE){
+    $('adminModal').classList.remove('open');
+    await saveAdmin(true);
+    render();
+    toast('נכנסת כמנהל 🔓');
+  } else {
+    toast('קוד שגוי');
+  }
+};
+
+// ===== ADD COURT =====
+let newSport = 'basketball';
+let newIndoor = false;
+
+function renderSportGrid(){
+  const el = $('newSportGrid');
+  el.innerHTML = SPORTS.map(s=>`<div class="sport-opt ${newSport===s.id?'active':''}" data-sport="${s.id}">${sportIcon(s.id, 20)}<br>${s.name}</div>`).join('');
+  el.querySelectorAll('[data-sport]').forEach(o=>{
+    o.onclick = ()=>{ newSport = o.getAttribute('data-sport'); renderSportGrid(); };
+  });
+}
+
+$('addCourtBtn').onclick = ()=>{
+  $('newName').value = '';
+  $('newCity').value = '';
+  newSport = 'basketball';
+  newIndoor = false;
+  $('newIndoorSwitch').classList.remove('on');
+  renderSportGrid();
+  $('addModal').classList.add('open');
+};
+$('closeAddModal').onclick = ()=> $('addModal').classList.remove('open');
+$('cancelAdd').onclick = ()=> $('addModal').classList.remove('open');
+$('newIndoorSwitch').onclick = ()=>{
+  newIndoor = !newIndoor;
+  $('newIndoorSwitch').classList.toggle('on', newIndoor);
+};
+
+let addingCourt = false;
+$('confirmAdd').onclick = async ()=>{
+  if(addingCourt) return;
+  const name = $('newName').value.trim();
+  const city = $('newCity').value.trim();
+  if(!name || !city){ toast('צריך שם ועיר למגרש'); return; }
+
+  addingCourt = true;
+  $('confirmAdd').disabled = true;
+
+  const court = {
+    id: uid(),
+    name, city,
+    sport: newSport,
+    indoor: newIndoor,
+    wet: false,
+    conditions: {},
+    lighting: false,
+    waiting: 0,
+    session: null,
+    notes: [],
+  };
+  // optimistic: add locally, reset filters so the new court can't be hidden
+  // by a leftover sport/city/search filter, close modal, render immediately
+  courts.push(court);
+  activeSport = 'all';
+  activeCity = 'all';
+  searchTerm = '';
+  $('searchInput').value = '';
+  $('addModal').classList.remove('open');
+  render();
+
+  const ok = await saveCourts();
+  addingCourt = false;
+  $('confirmAdd').disabled = false;
+  if(ok) toast('המגרש נוסף ✅');
+};
+
+// ===== DELETE =====
+const deleteModal = $('deleteModal');
+let deleteTargetId = null;
+function openDeleteConfirm(id){
+  const c = courts.find(x=>x.id===id); if(!c) return;
+  deleteTargetId = id;
+  $('deleteModalText').textContent = `"${c.name}" (${c.city}) יימחק לכל מי שמשתמש באפליקציה. אי אפשר לבטל את זה.`;
+  deleteModal.classList.add('open');
+}
+$('closeDeleteModal').onclick = ()=> deleteModal.classList.remove('open');
+$('cancelDelete').onclick = ()=> deleteModal.classList.remove('open');
+$('confirmDelete').onclick = async ()=>{
+  if(!deleteTargetId) return;
+  courts = courts.filter(c=>c.id!==deleteTargetId);
+  delete mySessions[deleteTargetId];
+  deleteModal.classList.remove('open');
+  deleteTargetId = null;
+  render();
+  await Promise.all([saveCourts(), saveMySessions()]);
+};
+
+// ===== OVERDUE "STILL PLAYING?" =====
+$('overdueStillPlaying').onclick = async ()=>{
+  const court = courts.find(c=>c.id===overdueTargetId);
+  $('overdueModal').classList.remove('open');
+  if(court && amOwner(court)){
+    court.session.durationMinutes += 30;
+    askedOverdueTokens.delete(court.session.token);
+    remindedTokens.delete(court.session.token);
+    render();
+    await saveCourts();
+  }
+  overdueTargetId = null;
+};
+$('overdueFinished').onclick = async ()=>{
+  const id = overdueTargetId;
+  $('overdueModal').classList.remove('open');
+  overdueTargetId = null;
+  if(id) await endSession(id);
+};
+
+
+// ===== FILTERS =====
+$('citySelect').addEventListener('change', (e)=>{ activeCity = e.target.value; render(); });
+$('searchInput').addEventListener('input', (e)=>{ searchTerm = e.target.value.trim().toLowerCase(); render(); });
+
+// ===== BOOTSTRAP =====
+function ensureSeedCourts(){
+  let added = false;
+  SEED_COURTS.forEach(seed=>{
+    if(!courts.some(c=>c.id === seed.id)){
+      courts.push({...seed});
+      added = true;
+    }
+  });
+  return added;
+}
+
+// ===== ONBOARDING TUTORIAL (shown every launch, skippable) =====
+const ONBOARD_SLIDES = [
+  {
+    emoji: '🟢🔴',
+    title: 'פנוי או תפוס?',
+    text: 'בעין אחת רואים אילו מגרשים פנויים עכשיו (ירוק) ואילו תפוסים (אדום) — בזמן אמת, בלי לנסוע לשם סתם.',
+  },
+  {
+    emoji: '👋',
+    title: 'עשיתם צ׳ק-אין',
+    text: 'התחלתם לשחק? תלחצו "התחלנו לשחק" — זה מראה לכולם שהמגרש תפוס, עם טיימר חי. כשסיימתם, "סיימנו" משחרר את המגרש מיד.',
+  },
+  {
+    emoji: '⭐🪑',
+    title: 'עוד כמה טיפים',
+    text: 'כוכב ⭐ שומר מגרש כמועדף. אפשר לסמן "חסרים שחקנים" כדי שאחרים יצטרפו, ולעדכן "ממתינים בחוץ" כדי שכולם ידעו שיש תור.',
+  },
+];
+let onboardIndex = 0;
+
+function renderOnboardSlide(){
+  const s = ONBOARD_SLIDES[onboardIndex];
+  $('onboardEmoji').textContent = s.emoji;
+  $('onboardTitle').textContent = s.title;
+  $('onboardText').textContent = s.text;
+  $('onboardDots').innerHTML = ONBOARD_SLIDES.map((_,i)=> `<span class="${i===onboardIndex?'active':''}"></span>`).join('');
+  $('onboardNext').textContent = onboardIndex === ONBOARD_SLIDES.length-1 ? 'בואו נתחיל! 🏆' : 'הבא';
+}
+function showOnboarding(){
+  onboardIndex = 0;
+  renderOnboardSlide();
+  $('onboardOverlay').classList.add('open');
+}
+$('onboardNext').onclick = ()=>{
+  if(onboardIndex < ONBOARD_SLIDES.length-1){
+    onboardIndex++;
+    renderOnboardSlide();
+  } else {
+    $('onboardOverlay').classList.remove('open');
+  }
+};
+$('onboardSkip').onclick = ()=> $('onboardOverlay').classList.remove('open');
+
+// ===== PRIVACY POLICY =====
+$('privacyLinkLogin').onclick = ()=> $('privacyModal').classList.add('open');
+$('privacyLinkFooter').onclick = ()=> $('privacyModal').classList.add('open');
+$('closePrivacyModal').onclick = ()=> $('privacyModal').classList.remove('open');
+$('closePrivacyModal2').onclick = ()=> $('privacyModal').classList.remove('open');
+
+// ===== LOGIN SUBMIT =====
+$('loginSubmit').onclick = async ()=>{
+  const name = $('loginName').value.trim();
+  const err = $('loginError');
+  if(!name || name.length < 2){ err.textContent = 'צריך שם משתמש'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  $('loginSubmit').disabled = true;
+
+  const banned = await isThisDeviceBanned();
+  if(banned){
+    $('loginOverlay').classList.remove('open');
+    const s = $('splashScreen');
+    if(s) s.classList.add('hide');
+    $('blockedOverlay').classList.add('open');
+    return;
+  }
+
+  userProfile = { name };
+  await saveProfile();
+  await registerOrUpdateDirectory(name);
+  if(!nickname){ nickname = name; await saveNickname(); render(); }
+
+  $('loginOverlay').classList.remove('open');
+  $('loginSubmit').disabled = false;
+  const s = $('splashScreen');
+  if(s) s.classList.add('hide');
+  showOnboarding();
+};
+
+(async function init(){
+  setSaveStatus('loading');
+  const splashStart = Date.now();
+  await Promise.all([loadAdmin(), loadMySessions(), loadTheme(), loadFavorites(), loadGameHistory(), loadNickname(), loadProfile(), loadDeviceId()]);
+  applyTheme();
+  await loadCourts();
+  subscribeCourtsLive();
+  await loadDirectory();
+  await Promise.all([loadPartnerPosts(), loadMyPartnerTokens()]);
+  updatePartnerBadge();
+  if(ensureSeedCourts()) scheduleSave();
+  render();
+  setSaveStatus('idle');
+  // keep the splash up for at least a moment so it doesn't just flash by
+  const minShow = 3000;
+  const elapsed = Date.now() - splashStart;
+  setTimeout(async ()=>{
+    const deviceBanned = await isThisDeviceBanned();
+    if(deviceBanned){
+      const s = $('splashScreen');
+      if(s) s.classList.add('hide');
+      $('blockedOverlay').classList.add('open');
+      return;
+    }
+    if(userProfile && userProfile.name){
+      if(!nickname) { nickname = userProfile.name; await saveNickname(); render(); }
+      // already logged in - safe to reveal the app now
+      const s = $('splashScreen');
+      if(s) s.classList.add('hide');
+      showOnboarding();
+    } else {
+      // no profile on this device - show the login gate
+      // keep the splash up behind the login popup,
+      // only hide it once login is actually confirmed (see loginSubmit)
+      $('loginOverlay').classList.add('open');
+    }
+  }, Math.max(0, minShow - elapsed));
+})();
+</script>
+</body>
+</html>
